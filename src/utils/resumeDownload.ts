@@ -1,8 +1,16 @@
-import { CERTIFICATIONS, EDUCATION, EXPERIENCE_ITEMS, PROFILE, PROJECTS, SKILL_CATEGORIES } from '../data/portfolioData';
+import {
+  CERTIFICATIONS,
+  EDUCATION,
+  EXPERIENCE_ITEMS,
+  HACKATHON_HIGHLIGHTS,
+  PROFILE,
+  PROJECTS,
+  SKILL_CATEGORIES,
+} from '../data/portfolioData';
 
 /**
  * Generates and downloads a clean, self-contained A4-ready HTML resume
- * containing only verified resume details, so recruiters always have a working download.
+ * containing the profile details maintained in portfolioData.
  */
 export function downloadResumeDocument(): void {
   const html = `<!doctype html>
@@ -68,7 +76,7 @@ export function downloadResumeDocument(): void {
         <span>${EDUCATION.institution}</span>
         <span class="muted">Expected ${EDUCATION.expectedGraduation}</span>
       </div>
-      <div>${EDUCATION.degree} &mdash; SGPA: <strong>${EDUCATION.sgpa}</strong></div>
+      <div>${EDUCATION.degree} &mdash; ${EDUCATION.sgpaNote}: <strong>${EDUCATION.sgpa}</strong></div>
     </div>
   </section>
 
@@ -79,8 +87,9 @@ export function downloadResumeDocument(): void {
       <div class="item">
         <div class="item-header">
           <span>${exp.company} &mdash; ${exp.role}</span>
-          <span class="muted">${exp.status}</span>
+          <span class="muted">${exp.period} · ${exp.mode}</span>
         </div>
+        <div class="muted">${exp.reference}</div>
         <ul>
           ${exp.completedWork.map((w) => `<li><strong>Completed:</strong> ${w}</li>`).join('')}
           ${exp.ongoingAssignments.map((w) => `<li><strong>Ongoing:</strong> ${w}</li>`).join('')}
@@ -99,6 +108,8 @@ export function downloadResumeDocument(): void {
           <span class="muted">${p.stack.slice(0, 5).join(', ')}</span>
         </div>
         <div>${p.summary}</div>
+        <div class="muted">${p.status}</div>
+        ${p.repositoryLinks.map((repository) => `<a href="${repository.url}">${repository.label}</a>`).join(' &bull; ')}
       </div>`
     ).join('')}
   </section>
@@ -118,7 +129,7 @@ export function downloadResumeDocument(): void {
     <h2>Certifications &amp; Hackathons</h2>
     <ul>
       ${CERTIFICATIONS.map((c) => `<li><strong>${c.title}</strong> &mdash; ${c.issuer}</li>`).join('')}
-      <li><strong>Hackathons:</strong> Participated in 5+ national-level hackathons (problem analysis, rapid prototyping, full-stack &amp; AI integration).</li>
+      ${HACKATHON_HIGHLIGHTS.events.map((event) => `<li><strong>${event.name}</strong> &mdash; ${event.project}: ${event.outcome}</li>`).join('')}
     </ul>
   </section>
 </body>

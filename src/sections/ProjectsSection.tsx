@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, ExternalLink, Terminal } from 'lucide-react';
+import { ArrowUpRight, ChevronRight, ExternalLink, Layers } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/portfolioData';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { ProjectModal } from '../components/ProjectModal';
@@ -18,118 +18,131 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, cardRef })
   const reducedMotion = useReducedMotion();
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (reducedMotion) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientY - rect.top) / rect.height - 0.5) * -6;
-    const y = ((e.clientX - rect.left) / rect.width - 0.5) * 6;
-    setTilt({ x, y });
+  const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
+    if (reducedMotion || event.pointerType !== 'mouse') return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    setTilt({
+      x: ((event.clientY - rect.top) / rect.height - 0.5) * -2.5,
+      y: ((event.clientX - rect.left) / rect.width - 0.5) * 2.5,
+    });
   };
 
   return (
-    <div
-      ref={cardRef}
-      style={{ perspective: '1200px' }}
-      className="h-full"
-    >
+    <div ref={cardRef} className="project-card-wrap">
       <article
-        onMouseMove={handleMouseMove}
-        onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={() => setTilt({ x: 0, y: 0 })}
         style={{
-          transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-          transition: tilt.x === 0 && tilt.y === 0 ? 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
+          transform: `perspective(1400px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+          transition:
+            tilt.x === 0 && tilt.y === 0
+              ? 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)'
+              : 'none',
         }}
-        className="glass-panel-elevated group flex h-full flex-col justify-between rounded-3xl p-6 transition-colors duration-300 hover:border-[#C6F36A]/35 sm:p-7"
+        className="glass-panel-elevated group grid overflow-hidden rounded-3xl border border-white/[0.08] transition-colors duration-300 hover:border-[#1558C9]/50 lg:grid-cols-2"
       >
-        <div>
-          {/* Top Metadata */}
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#C6F36A]">
-              PROJECT {project.number}
+        <div className="relative min-h-[330px] overflow-hidden border-b border-white/10 bg-[#070A12] p-5 sm:p-7 lg:border-b-0 lg:border-r">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-12 top-1/4 h-48 w-48 rounded-full bg-[#1558C9]/15 blur-[90px]"
+          />
+          <div className="relative flex items-center justify-between gap-4">
+            <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#D4FF24]">
+              <Layers className="h-3.5 w-3.5" />
+              Architecture sketch
             </span>
-            <span className="rounded-full border border-white/10 bg-[#111416] px-3 py-1 font-mono text-[11px] text-[#79A9A0]">
-              {project.category}
+            <span className="rounded-full border border-white/10 bg-[#030407]/70 px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-[#9299AA]">
+              {project.number}
             </span>
           </div>
 
-          {/* Title & Subtitle */}
-          <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-[#F4F5F0] transition group-hover:text-[#C6F36A] sm:text-3xl">
-            {project.title}
-          </h3>
-          <p className="mt-1 font-display text-sm font-medium text-[#A5AAA5]">
-            {project.subtitle}
+          <p className="relative mt-2 text-[10px] text-[#9299AA]">
+            Conceptual flow from project documentation—not a live dashboard or screenshot.
           </p>
 
-          {/* Interactive Architecture Mockup / Terminal Preview */}
-          <div className="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-[#0B0D0F]/90">
-            <div className="flex items-center justify-between border-b border-white/10 bg-[#111416]/90 px-3.5 py-2">
-              <div className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-white/20" />
-                <span className="h-2 w-2 rounded-full bg-white/20" />
-                <span className="h-2 w-2 rounded-full bg-[#C6F36A]/60" />
-                <span className="ml-2 font-mono text-[10px] text-[#A5AAA5]">
-                  {project.codeSnippet.filename}
+          <ol className="relative mt-6 space-y-2.5" aria-label={`${project.title} conceptual architecture`}>
+            {project.architectureSteps.map((step, index) => (
+              <li key={step} className="flex items-center gap-3">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#1558C9]/35 bg-[#1558C9]/10 font-mono text-[9px] text-[#7EA7F2]">
+                  {String(index + 1).padStart(2, '0')}
                 </span>
-              </div>
-              <Terminal className="h-3 w-3 text-[#79A9A0]" />
-            </div>
-
-            <div className="p-3.5">
-              <pre className="overflow-x-auto font-mono text-[11px] leading-relaxed text-[#A5AAA5]">
-                <code>{project.codeSnippet.lines.slice(0, 3).join('\n')}</code>
-              </pre>
-              <div className="mt-3 grid grid-cols-3 gap-2 border-t border-white/5 pt-2.5">
-                {project.telemetry.map((t) => (
-                  <div key={t.label}>
-                    <p className="font-mono text-[9px] uppercase tracking-wider text-[#6E7470]">
-                      {t.label}
-                    </p>
-                    <p className="truncate font-mono text-[11px] text-[#F4F5F0]">{t.value}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Description */}
-          <p className="mt-5 text-sm leading-relaxed text-[#A5AAA5]">
-            {project.summary}
-          </p>
-
-          {/* Tech Stack */}
-          <div className="mt-5 flex flex-wrap gap-1.5">
-            {project.stack.map((tech) => (
-              <span
-                key={tech}
-                className="rounded-lg border border-white/10 bg-[#111416] px-2.5 py-1 font-mono text-[11px] text-[#F4F5F0]"
-              >
-                {tech}
-              </span>
+                <span className="min-w-0 flex-1 rounded-xl border border-white/[0.08] bg-[#030407]/70 px-3 py-2.5 font-mono text-[11px] leading-relaxed text-[#F5F7FF]">
+                  {step}
+                </span>
+                {index < project.architectureSteps.length - 1 && (
+                  <ChevronRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0 rotate-90 text-[#1558C9]" />
+                )}
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
 
-        {/* Actions */}
-        <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-5">
-          <button
-            type="button"
-            onClick={() => onSelect(project)}
-            className="inline-flex items-center gap-2 font-display text-sm font-semibold text-[#C6F36A] transition hover:text-[#A8D84E]"
-          >
-            <span>Inspect Architecture</span>
-            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </button>
+        <div className="flex flex-col justify-between p-5 sm:p-7">
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#1558C9]">
+                {project.category}
+              </span>
+              <span className="rounded-full border border-[#D4FF24]/25 bg-[#D4FF24]/[0.06] px-3 py-1 font-mono text-[9px] leading-relaxed text-[#D4FF24]">
+                {project.status}
+              </span>
+            </div>
 
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`View ${project.title} on GitHub`}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-[11px] text-[#A5AAA5] transition hover:border-white/25 hover:text-[#F4F5F0]"
-          >
-            <span>GitHub</span>
-            <ExternalLink className="h-3 w-3" />
-          </a>
+            <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-[#F5F7FF] transition group-hover:text-[#D4FF24] sm:text-3xl">
+              {project.title}
+            </h3>
+            <p className="mt-1 font-display text-sm text-[#9299AA]">{project.subtitle}</p>
+            <p className="mt-5 text-sm leading-relaxed text-[#9299AA]">{project.summary}</p>
+
+            <ul className="mt-5 space-y-2">
+              {project.features.slice(0, 3).map((feature) => (
+                <li key={feature} className="flex items-start gap-2.5 text-xs leading-relaxed text-[#F5F7FF]">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4FF24]" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-5 flex flex-wrap gap-1.5">
+              {project.stack.slice(0, 7).map((technology) => (
+                <span
+                  key={technology}
+                  className="rounded-lg border border-white/[0.08] bg-[#030407]/60 px-2.5 py-1 font-mono text-[10px] text-[#9299AA]"
+                >
+                  {technology}
+                </span>
+              ))}
+              {project.stack.length > 7 && (
+                <span className="px-1 py-1 font-mono text-[10px] text-[#9299AA]">
+                  +{project.stack.length - 7}
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-white/10 pt-5">
+            <button
+              type="button"
+              onClick={() => onSelect(project)}
+              className="inline-flex items-center gap-2 font-display text-sm font-semibold text-[#D4FF24] transition hover:text-[#F5F7FF]"
+            >
+              Explore project
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </button>
+            {project.repositoryLinks.map((repository) => (
+              <a
+                key={repository.url}
+                href={repository.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${project.title} ${repository.label} on GitHub`}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1.5 font-mono text-[10px] text-[#9299AA] transition hover:border-[#1558C9]/50 hover:text-[#F5F7FF]"
+              >
+                {repository.label}
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            ))}
+          </div>
         </div>
       </article>
     </div>
@@ -150,16 +163,15 @@ export const ProjectsSection: React.FC = () => {
         if (!card) return;
         gsap.fromTo(
           card,
-          { y: 60, opacity: 0.15, scale: 0.96 },
+          { y: 48, opacity: 0.25 },
           {
             y: 0,
             opacity: 1,
-            scale: 1,
             ease: 'none',
             scrollTrigger: {
               trigger: card,
-              start: 'top 90%',
-              end: 'top 45%',
+              start: 'top 88%',
+              end: 'top 42%',
               scrub: 0.75,
             },
           }
@@ -173,39 +185,41 @@ export const ProjectsSection: React.FC = () => {
   return (
     <section id="projects" ref={sectionRef} className="relative z-10 py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
+        <div className="mb-12 grid gap-5 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
             <div className="mb-4 flex items-center gap-3">
-              <span className="h-[1px] w-8 bg-[#C6F36A]" />
-              <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#C6F36A]">
-                04 // Featured Projects
+              <span className="h-px w-8 bg-[#D4FF24]" />
+              <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#D4FF24]">
+                04 // Selected Work
               </span>
             </div>
-            <h2 className="font-display text-3xl font-bold text-[#F4F5F0] sm:text-5xl">
-              Selected engineering &amp; security systems.
+            <h2 className="font-display text-3xl font-semibold text-[#F5F7FF] sm:text-5xl">
+              Projects, with the system behind them.
             </h2>
           </div>
-
-          <p className="max-w-sm text-sm text-[#A5AAA5]">
-            Each project pairs resilient backend architecture with focused AI or cybersecurity workflows.
+          <p className="text-sm leading-relaxed text-[#9299AA] lg:col-span-4">
+            Open a project for its problem, architecture, key capabilities, and technical context. Architecture sketches are illustrative; repository links are provided only where available.
           </p>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-2">
-          {PROJECTS.map((project, idx) => (
+        <div className="space-y-6">
+          {PROJECTS.map((project, index) => (
             <ProjectCard
               key={project.id}
               project={project}
               onSelect={setSelectedProject}
-              cardRef={(el) => {
-                cardsRef.current[idx] = el;
+              cardRef={(element) => {
+                cardsRef.current[index] = element;
               }}
             />
           ))}
         </div>
       </div>
 
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   );
 };

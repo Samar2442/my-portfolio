@@ -60,37 +60,37 @@ export const ContactSection: React.FC = () => {
           {/* Subtle atmospheric glow */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#C6F36A]/10 blur-[100px]"
+            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#D4FF24]/10 blur-[100px]"
           />
 
           <div className="relative grid gap-12 lg:grid-cols-12">
             {/* Left: Headline & Direct Channels */}
             <div className="lg:col-span-6">
               <div className="mb-4 flex items-center gap-3">
-                <span className="h-[1px] w-8 bg-[#C6F36A]" />
-                <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#C6F36A]">
+                <span className="h-px w-8 bg-[#D4FF24]" />
+                <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#D4FF24]">
                   07 // Let&apos;s Connect
                 </span>
               </div>
 
-              <h2 className="font-display text-3xl font-bold leading-tight text-[#F4F5F0] sm:text-5xl">
+              <h2 className="font-display text-3xl font-bold leading-tight text-[#F5F7FF] sm:text-5xl">
                 Have an Interesting Idea?
-                <span className="mt-1 block text-[#C6F36A]">
+                <span className="mt-1 block text-[#D4FF24]">
                   Let&apos;s Build Something Extraordinary.
                 </span>
               </h2>
 
-              <p className="mt-5 max-w-md text-sm leading-relaxed text-[#A5AAA5] sm:text-base">
+              <p className="mt-5 max-w-md text-sm leading-relaxed text-[#9299AA] sm:text-base">
                 Open to software engineering, cybersecurity, and AI development internships or collaborative technical builds.
               </p>
 
               <div className="mt-8 space-y-3">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#111416]/80 px-4 py-3.5 text-sm text-[#F4F5F0] transition hover:border-[#C6F36A]/45"
+                  className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#030407]/80 px-4 py-3.5 text-sm text-[#F5F7FF] transition hover:border-[#D4FF24]/45"
                 >
                   <span className="flex items-center gap-3">
-                    <Mail className="h-4 w-4 text-[#C6F36A]" />
+                    <Mail className="h-4 w-4 text-[#D4FF24]" />
                     <span className="font-mono text-xs sm:text-sm">{PROFILE.email}</span>
                   </span>
                   <ArrowUpRight className="h-4 w-4 text-[#A5AAA5]" />
@@ -101,10 +101,10 @@ export const ContactSection: React.FC = () => {
                     href={PROFILE.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#111416]/80 px-4 py-3.5 text-sm text-[#F4F5F0] transition hover:border-[#C6F36A]/45"
+                    className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#030407]/80 px-4 py-3.5 text-sm text-[#F5F7FF] transition hover:border-[#D4FF24]/45"
                   >
                     <span className="flex items-center gap-2.5">
-                      <GitHubIcon className="h-4 w-4 text-[#F4F5F0]" />
+                      <GitHubIcon className="h-4 w-4 text-[#F5F7FF]" />
                       <span className="font-mono text-xs">GitHub</span>
                     </span>
                     <ArrowUpRight className="h-4 w-4 text-[#A5AAA5]" />
@@ -114,10 +114,10 @@ export const ContactSection: React.FC = () => {
                     href={PROFILE.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#111416]/80 px-4 py-3.5 text-sm text-[#F4F5F0] transition hover:border-[#79A9A0]/45"
+                    className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#030407]/80 px-4 py-3.5 text-sm text-[#F5F7FF] transition hover:border-[#1558C9]/50"
                   >
                     <span className="flex items-center gap-2.5">
-                      <LinkedInIcon className="h-4 w-4 text-[#79A9A0]" />
+                      <LinkedInIcon className="h-4 w-4 text-[#7EA7F2]" />
                       <span className="font-mono text-xs">LinkedIn</span>
                     </span>
                     <ArrowUpRight className="h-4 w-4 text-[#A5AAA5]" />
@@ -125,14 +125,14 @@ export const ContactSection: React.FC = () => {
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                  <span className="inline-flex items-center gap-2 font-mono text-xs text-[#A5AAA5]">
-                    <MapPin className="h-3.5 w-3.5 text-[#79A9A0]" />
+                  <span className="inline-flex items-center gap-2 font-mono text-xs text-[#9299AA]">
+                    <MapPin className="h-3.5 w-3.5 text-[#1558C9]" />
                     {PROFILE.location}
                   </span>
 
                   <MagneticButton
                     onClick={downloadResumeDocument}
-                    className="inline-flex items-center gap-2 rounded-xl border border-[#C6F36A]/35 bg-[#C6F36A]/10 px-4 py-2 font-mono text-xs font-medium text-[#C6F36A] transition hover:bg-[#C6F36A] hover:text-[#0B0D0F]"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#D4FF24]/35 bg-[#D4FF24]/10 px-4 py-2 font-mono text-xs font-medium text-[#D4FF24] transition hover:bg-[#D4FF24] hover:text-[#030407]"
                   >
                     <Download className="h-3.5 w-3.5" />
                     <span>Download Resume</span>
@@ -159,7 +159,7 @@ export const ContactSection: React.FC = () => {
                       value={formState.name}
                       onChange={(e) => setFormState((s) => ({ ...s, name: e.target.value }))}
                       placeholder="Recruiter / Collaborator"
-                      className="w-full rounded-xl border border-white/10 bg-[#111416] px-4 py-3 text-sm text-[#F4F5F0] placeholder-[#6E7470] outline-none transition focus:border-[#C6F36A]/60"
+                      className="w-full rounded-xl border border-white/10 bg-[#030407] px-4 py-3 text-sm text-[#F5F7FF] placeholder-[#9299AA] outline-none transition focus:border-[#D4FF24]/60"
                     />
                   </div>
 
@@ -174,7 +174,7 @@ export const ContactSection: React.FC = () => {
                       value={formState.email}
                       onChange={(e) => setFormState((s) => ({ ...s, email: e.target.value }))}
                       placeholder="you@company.com"
-                      className="w-full rounded-xl border border-white/10 bg-[#111416] px-4 py-3 text-sm text-[#F4F5F0] placeholder-[#6E7470] outline-none transition focus:border-[#C6F36A]/60"
+                      className="w-full rounded-xl border border-white/10 bg-[#030407] px-4 py-3 text-sm text-[#F5F7FF] placeholder-[#9299AA] outline-none transition focus:border-[#D4FF24]/60"
                     />
                   </div>
 
@@ -189,13 +189,13 @@ export const ContactSection: React.FC = () => {
                       value={formState.message}
                       onChange={(e) => setFormState((s) => ({ ...s, message: e.target.value }))}
                       placeholder="Tell me about the role, project, or security/AI challenge..."
-                      className="w-full resize-none rounded-xl border border-white/10 bg-[#111416] px-4 py-3 text-sm text-[#F4F5F0] placeholder-[#6E7470] outline-none transition focus:border-[#C6F36A]/60"
+                      className="w-full resize-none rounded-xl border border-white/10 bg-[#030407] px-4 py-3 text-sm text-[#F5F7FF] placeholder-[#9299AA] outline-none transition focus:border-[#D4FF24]/60"
                     />
                   </div>
 
                   <MagneticButton
                     type="submit"
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#C6F36A] px-5 py-3.5 font-display text-sm font-semibold text-[#0B0D0F] transition hover:bg-[#A8D84E]"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#D4FF24] px-5 py-3.5 font-display text-sm font-semibold text-[#030407] transition hover:bg-[#F5F7FF]"
                   >
                     {submitted ? (
                       <>

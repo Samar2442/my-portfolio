@@ -3,8 +3,10 @@ export interface SkillCategory {
   title: string;
   code: string;
   description: string;
-  accent: 'lime' | 'teal' | 'neutral';
+  accent: 'lime' | 'cobalt';
   skills: string[];
+  workflow: string[];
+  workflowNote?: string;
 }
 
 export interface ProjectItem {
@@ -14,19 +16,16 @@ export interface ProjectItem {
   subtitle: string;
   category: string;
   summary: string;
+  problemStatement: string;
   architectureNote: string;
+  architectureSteps: string[];
+  engineeringNotes: string[];
+  status: string;
+  repositoryLinks: { label: string; url: string }[];
+  liveDemoUrl?: string;
+  featureLabel?: string;
   stack: string[];
   features: string[];
-  telemetry: {
-    label: string;
-    value: string;
-  }[];
-  codeSnippet: {
-    filename: string;
-    language: string;
-    lines: string[];
-  };
-  githubUrl: string;
 }
 
 export interface ExperienceItem {
@@ -34,6 +33,9 @@ export interface ExperienceItem {
   company: string;
   role: string;
   status: 'Ongoing & Completed Tracks' | 'Completed';
+  period: string;
+  mode: string;
+  reference: string;
   summary: string;
   completedWork: string[];
   ongoingAssignments: string[];
@@ -76,40 +78,44 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     id: 'programming',
     title: 'PROGRAMMING',
     code: '01 // CORE LANGUAGES',
-    description: 'Systems, backend, web, and memory-safe application engineering.',
+    description: 'Core languages used across web, API, database, and systems projects.',
     accent: 'lime',
     skills: ['C', 'C++', 'Python', 'JavaScript', 'TypeScript', 'Java', 'SQL', 'Rust'],
+    workflow: ['Language fundamentals', 'Domain model', 'Implementation', 'Review'],
   },
   {
     id: 'frontend',
     title: 'FRONTEND',
     code: '02 // INTERFACE SYSTEMS',
-    description: 'Interactive web applications, motion choreography, and code editors.',
-    accent: 'teal',
-    skills: ['React.js', 'Next.js', 'Tailwind CSS', 'Framer Motion', 'HTML', 'CSS', 'Monaco Editor'],
+    description: 'Responsive interfaces, browser-based tools, and interaction design.',
+    accent: 'cobalt',
+    skills: ['React', 'Next.js', 'HTML', 'CSS', 'Tailwind CSS', 'Framer Motion', 'Monaco Editor'],
+    workflow: ['Interface design', 'Components', 'State & data', 'Responsive UI'],
   },
   {
     id: 'backend',
     title: 'BACKEND',
     code: '03 // API & RUNTIME',
-    description: 'High-throughput REST services, async workers, and secure auth flows.',
-    accent: 'neutral',
+    description: 'API development, application services, and authenticated request flows.',
+    accent: 'cobalt',
     skills: ['FastAPI', 'Flask', 'Node.js', 'Express.js', 'REST APIs', 'JWT Authentication'],
+    workflow: ['HTTP request', 'Validation & auth', 'Service logic', 'API response'],
   },
   {
     id: 'database',
     title: 'DATABASE',
     code: '04 // DATA & VECTOR',
-    description: 'Relational schemas, vector similarity search, ORM modeling, and caching.',
+    description: 'Relational persistence, schema modeling, retrieval, and caching.',
     accent: 'lime',
     skills: ['MySQL', 'PostgreSQL', 'SQLite', 'pgvector', 'Prisma ORM', 'Redis'],
+    workflow: ['Domain schema', 'Persistence', 'Queries & retrieval', 'Application data'],
   },
   {
     id: 'cybersecurity',
     title: 'CYBERSECURITY',
     code: '05 // OFFENSIVE & RECON',
-    description: 'Vulnerability assessment, automated reconnaissance, and web app auditing.',
-    accent: 'teal',
+    description: 'Authorized security assessment, reconnaissance, and web application review.',
+    accent: 'cobalt',
     skills: [
       'Ethical Hacking',
       'Network Security',
@@ -122,32 +128,47 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       'Subfinder',
       'Whois',
     ],
+    workflow: ['Authorized scope', 'Asset discovery', 'Assessment', 'Evidence & report'],
+    workflowNote: 'Security testing is intended for owned, lab, or explicitly authorized systems.',
   },
   {
     id: 'ai',
     title: 'AI & INTEGRATION',
     code: '06 // INTELLIGENT PIPELINES',
-    description: 'NER extraction, RAG architectures, local LLMs, and multimodal APIs.',
+    description: 'NER extraction, RAG architectures, local LLMs, and model APIs.',
     accent: 'lime',
     skills: ['GLiNER', 'RAG', 'Ollama', 'Qwen', 'Nomic Embeddings', 'Groq', 'OpenAI API', 'Gemini API'],
+    workflow: ['Source data', 'Extraction & embeddings', 'Context retrieval', 'Grounded response'],
   },
   {
     id: 'systems',
-    title: 'SYSTEMS & TOOLS',
+    title: 'SYSTEMS & NETWORKING',
     code: '07 // INFRASTRUCTURE',
-    description: 'Linux environments, containerization, virtualization, and version control.',
-    accent: 'neutral',
+    description: 'Operating systems, network fundamentals, virtualization, and container workflows.',
+    accent: 'cobalt',
     skills: [
       'Linux',
       'Kali Linux',
       'Red Hat Enterprise Linux',
       'Windows',
-      'Git',
-      'GitHub',
+      'TCP/IP',
+      'VLANs',
+      'OSPF',
       'Docker',
       'VMware',
       'Bash',
     ],
+    workflow: ['Hosts & services', 'Network topology', 'Connectivity checks', 'Operational notes'],
+    workflowNote: 'NetGuardian defaults to a simulated Cisco topology; optional device adapters are not represented as live feeds here.',
+  },
+  {
+    id: 'tools',
+    title: 'DEVELOPER TOOLS',
+    code: '08 // BUILD & COLLABORATION',
+    description: 'Everyday tools for source control, API work, containers, and development.',
+    accent: 'lime',
+    skills: ['Git', 'GitHub', 'VS Code', 'Postman', 'Docker', 'Vite', 'Prisma ORM'],
+    workflow: ['Plan & version', 'Build locally', 'Inspect APIs', 'Ship & document'],
   },
 ];
 
@@ -157,15 +178,18 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     company: 'SATURNX TECHNOLOGY',
     role: 'Cybersecurity Intern',
     status: 'Ongoing & Completed Tracks',
+    period: 'November 2026 – Present',
+    mode: 'Hybrid',
+    reference: 'SaturnX Academy',
     summary:
-      'Participating in a structured Cybersecurity and Ethical Hacking internship programme focused on practical vulnerability assessment, automated security reporting, and technical documentation.',
+      'A structured cybersecurity and ethical hacking internship focused on lab-based assessment workflows, security reporting, and technical documentation.',
     completedWork: [
-      'Completed foundational Cybersecurity and Ethical Hacking programme modules covering reconnaissance, web application testing, and network analysis.',
-      'Executed structured vulnerability assessments and documented technical findings with remediation guidance.',
+      'Completed foundational programme modules covering reconnaissance, web application testing, and network analysis.',
+      'Documented assessment findings and remediation guidance in structured technical reports.',
     ],
     ongoingAssignments: [
-      'Developing and refining automated vulnerability assessment and security reporting workflows.',
-      'Ongoing hands-on security assessments and technical documentation deliverables.',
+      'Refining vulnerability-assessment and security-reporting workflows in supervised or lab environments.',
+      'Continuing hands-on learning, assessment documentation, and assigned programme deliverables.',
     ],
     tags: ['Ethical Hacking', 'Vulnerability Assessment', 'Automated Reporting', 'Technical Documentation'],
   },
@@ -178,225 +202,286 @@ export const PROJECTS: ProjectItem[] = [
     title: 'INVESTRA',
     subtitle: 'AI-Powered Criminal Network Analysis',
     category: 'AI & Investigative Intelligence',
+    status: 'Portfolio description; no public repository linked',
+    problemStatement:
+      'Investigative teams need a way to connect entities and evidence that appear across separate case records.',
     summary:
-      'An AI-assisted investigative platform designed to extract entities and analyze relationships across multiple cases, providing structured investigative insights and evidence-linked analysis.',
+      'An AI-assisted investigative platform concept for extracting entities and exploring relationships across multiple cases, with evidence-linked retrieval and summaries.',
     architectureNote:
-      'Combines GLiNER zero-shot entity extraction with pgvector semantic indexing and local Ollama/Qwen RAG pipelines inside containerized FastAPI services.',
+      'The portfolio description combines FastAPI services, GLiNER extraction, Nomic embeddings, PostgreSQL with pgvector, and a local Ollama/Qwen retrieval-augmented generation pipeline.',
+    architectureSteps: [
+      'Case documents',
+      'GLiNER entity extraction',
+      'Nomic embeddings',
+      'PostgreSQL + pgvector retrieval',
+      'Local Ollama / Qwen synthesis',
+    ],
+    engineeringNotes: [
+      'The design emphasizes traceable evidence retrieval and citations in generated summaries.',
+      'This diagram reflects the portfolio description; no public source repository or live deployment is linked.',
+    ],
+    repositoryLinks: [],
     stack: ['FastAPI', 'React', 'TypeScript', 'PostgreSQL', 'pgvector', 'GLiNER', 'RAG', 'Ollama', 'Qwen', 'Docker'],
     features: [
-      'Cross-case entity extraction & relationship graph mapping',
-      'Vector-indexed evidence retrieval via PostgreSQL + pgvector',
-      'Local LLM reasoning pipeline powered by Ollama & Qwen',
+      'Cross-case entity extraction and relationship exploration',
+      'Semantic evidence retrieval using PostgreSQL and pgvector',
+      'Local model workflow described with Ollama and Qwen',
       'Evidence-linked investigative summaries with traceable citations',
     ],
-    telemetry: [
-      { label: 'PIPELINE', value: 'GLiNER + RAG' },
-      { label: 'STORAGE', value: 'pgvector' },
-      { label: 'RUNTIME', value: 'FastAPI / Docker' },
-    ],
-    codeSnippet: {
-      filename: 'investra_pipeline.py',
-      language: 'python',
-      lines: [
-        'entities = gliner_model.predict_entities(case_doc.text, LABELS)',
-        'embeddings = nomic_embed(case_doc.chunks)',
-        'matches = await pgvector_store.similarity_search(embeddings, k=8)',
-        'insight = await qwen_rag.synthesize(entities, matches, cite_evidence=True)',
-      ],
-    },
-    githubUrl: 'https://github.com/Samar2442',
   },
   {
     id: 'jockey-traceforge',
     number: '02',
-    title: 'JOCKEY (TRACEFORGE)',
+    title: 'JOCKEY / TRACEFORGE',
     subtitle: 'Digital Forensics Development Platform',
-    category: 'Digital Forensics & Systems',
+    category: 'Digital Forensics & Developer Tools',
+    status: 'Public repository available',
+    problemStatement:
+      'Forensic workflows benefit from purpose-built tooling that is reproducible, auditable, and easier to distribute.',
     summary:
-      'A forensic programming platform featuring a Rust compiler/runtime and CLI alongside a modern browser-based development environment.',
+      'A cloud-based forensic development and distribution platform with a domain-specific language, Rust compiler/runtime, CLI, and browser-based IDE.',
     architectureNote:
-      'Pairs a deterministic Rust execution engine and CLI toolchain with a responsive React + TypeScript + Monaco Editor IDE.',
-    stack: ['Rust', 'React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Monaco Editor'],
+      'The public repository describes a React, TypeScript, Vite, Tailwind, and Monaco web IDE with a Rust/Axum API, Rust compiler worker, PostgreSQL, Redis, and MinIO-backed artifact storage.',
+    architectureSteps: [
+      'React + Monaco web IDE',
+      'Rust / Axum API',
+      'Redis compiler queue',
+      'TraceForge compiler & runtime',
+      'PostgreSQL + MinIO artifact storage',
+    ],
+    engineeringNotes: [
+      'Repository documentation describes cryptographic evidence integrity, audit logging, authentication, and role-based access.',
+      'The platform is documented for defensive, authorized forensic workflows.',
+    ],
+    repositoryLinks: [{ label: 'JOCKEY / TRACEFORGE repository', url: 'https://github.com/Samar2442/JOCKEY' }],
+    stack: [
+      'Rust',
+      'Axum',
+      'React',
+      'TypeScript',
+      'Vite',
+      'Tailwind CSS',
+      'Monaco Editor',
+      'PostgreSQL',
+      'Redis',
+      'MinIO',
+      'Docker',
+    ],
     features: [
-      'Custom Rust-based forensic runtime and CLI execution engine',
-      'Browser-based IDE powered by Monaco Editor with syntax diagnostics',
-      'Deterministic artifact parsing and reproducible forensic workflows',
-      'High-contrast low-latency workspace built with React & Tailwind CSS',
+      'Domain-specific language and Rust compiler/runtime',
+      'Browser-based development environment powered by Monaco Editor',
+      'Forensic evidence collection with integrity verification',
+      'Versioned tool distribution and investigation result workflows',
     ],
-    telemetry: [
-      { label: 'ENGINE', value: 'Rust CLI & Runtime' },
-      { label: 'EDITOR', value: 'Monaco IDE' },
-      { label: 'FRONTEND', value: 'React + Vite' },
+  },
+  {
+    id: 'netguardian',
+    number: '03',
+    title: 'NETGUARDIAN',
+    subtitle: 'Network Fault Detection & Digital Twin',
+    category: 'Networking & Defensive Security',
+    status: 'Default topology is simulated; optional device adapters are environment-dependent',
+    problemStatement:
+      'Network operators need explainable ways to connect monitoring signals to likely causes and safe recovery steps.',
+    summary:
+      'A network-operations and cybersecurity platform with a simulated Cisco topology, monitoring, incident correlation, root-cause analysis, a digital twin, and human-approved remediation workflows.',
+    architectureNote:
+      'The public repository documents a React/TypeScript interface and FastAPI backend with PostgreSQL or SQLite storage, NetworkX-based simulation, and a seeded Cisco-style lab. Cisco hardware is not represented as connected.',
+    architectureSteps: [
+      'Simulated Cisco topology',
+      'Inventory & monitoring events',
+      'Incident correlation',
+      'Explainable RCA & digital twin',
+      'Human-approved remediation',
+      'Recovery verification & audit',
     ],
-    codeSnippet: {
-      filename: 'traceforge_runtime.rs',
-      language: 'rust',
-      lines: [
-        'pub fn execute_forensic_script(ast: &TraceAst, artifact: &DiskImage) -> Result<Report> {',
-        '    let mut vm = ForensicVm::new(artifact.read_only_handle());',
-        '    vm.verify_chain_of_custody()?;',
-        '    vm.eval_with_audit_log(ast)',
-        '}',
-      ],
-    },
-    githubUrl: 'https://github.com/Samar2442',
+    engineeringNotes: [
+      'The documented default topology is a simulation for a networking and cybersecurity lab.',
+      'The repository documents optional SNMP and Cisco IOS adapters; no live hardware feed is represented in this portfolio.',
+      'Remediation is designed around human approval, configuration backups, verification, and rollback.',
+    ],
+    repositoryLinks: [{ label: 'NETGUARDIAN repository', url: 'https://github.com/Samar2442/NETGUARDIAN' }],
+    stack: [
+      'React',
+      'TypeScript',
+      'React Flow',
+      'Recharts',
+      'FastAPI',
+      'Python',
+      'SQLAlchemy',
+      'PostgreSQL',
+      'SQLite',
+      'NetworkX',
+      'Docker',
+    ],
+    features: [
+      'Topology, device, interface, and VLAN views for the simulated lab',
+      'Monitoring, incident correlation, and explainable root-cause analysis',
+      'Digital-twin fault simulation and blast-radius exploration',
+      'Human-approved remediation with verification and audit workflows',
+    ],
   },
   {
     id: 'reconx-ai',
-    number: '03',
+    number: '04',
     title: 'RECONX AI',
-    subtitle: 'Autonomous Security Intelligence Platform',
+    subtitle: 'Security Assessment & Reporting Platform',
     category: 'Cybersecurity & Automation',
+    status: 'Public repository available; for authorized assessment use',
+    problemStatement:
+      'Security assessment workflows can be difficult to coordinate when discovery, scan findings, and reporting are handled in separate tools.',
     summary:
-      'A security intelligence platform integrating reconnaissance, vulnerability analysis, security reporting and AI-assisted report generation.',
+      'A full-stack platform that coordinates reconnaissance and vulnerability-assessment tools, presents scan history, and supports AI-assisted report generation.',
     architectureNote:
-      'Orchestrates Nmap, Subfinder, Whois, Nikto, and Nuclei behind a JWT-secured Flask API with MySQL persistence and automated AI report synthesis.',
-    stack: ['Python', 'Flask', 'React', 'MySQL', 'Nmap', 'Subfinder', 'Whois', 'Nikto', 'Nuclei', 'JWT'],
+      'The public repository describes a React frontend, Flask API, MySQL database, JWT authentication, scanner wrappers, and OpenAI/Gemini-compatible report generation.',
+    architectureSteps: [
+      'Authorized target scope',
+      'Nmap / Subfinder / Whois discovery',
+      'Nikto / Nuclei assessment',
+      'Flask API & authenticated history',
+      'AI-assisted report output',
+    ],
+    engineeringNotes: [
+      'Use scanner workflows only against owned systems or targets with explicit authorization.',
+      'The portfolio presents no scan results, exploit outcomes, or claims of production testing.',
+    ],
+    repositoryLinks: [{ label: 'ReconX AI repository', url: 'https://github.com/Samar2442/ReconX-AI' }],
+    stack: ['Python', 'Flask', 'React', 'MySQL', 'Nmap', 'Subfinder', 'Whois', 'Nikto', 'Nuclei', 'JWT', 'OpenAI / Gemini'],
     features: [
-      'Unified reconnaissance orchestration (Nmap, Subfinder, Whois)',
-      'Automated vulnerability scanning with Nuclei and Nikto',
-      'AI-assisted executive & technical security report generation',
-      'Role-scoped JWT authentication and MySQL scan history',
+      'Scanner wrappers for reconnaissance and vulnerability assessment',
+      'Authenticated scan and report routes with persistent history',
+      'AI-assisted executive and technical report generation',
+      'React dashboard for reviewing assessment workflows',
     ],
-    telemetry: [
-      { label: 'SCANNERS', value: 'Nmap / Nuclei / Nikto' },
-      { label: 'AUTH', value: 'JWT + Flask' },
-      { label: 'OUTPUT', value: 'AI Security Briefs' },
-    ],
-    codeSnippet: {
-      filename: 'recon_orchestrator.py',
-      language: 'python',
-      lines: [
-        'subdomains = run_subfinder(target_domain)',
-        'ports = run_nmap_service_scan(subdomains)',
-        'findings = run_nuclei_templates(ports, severity="medium,high,critical")',
-        'report = ai_reporter.compile_assessment(target_domain, findings)',
-      ],
-    },
-    githubUrl: 'https://github.com/Samar2442',
   },
   {
     id: 'codesense-ai',
-    number: '04',
+    number: '05',
     title: 'CODESENSE AI',
     subtitle: 'AI-Powered Code Review Platform',
     category: 'Developer Tools & AI',
+    status: 'Public client and server repositories available',
+    problemStatement:
+      'Developers need a focused workflow for submitting code for AI review and revisiting analysis history.',
     summary:
-      'An intelligent code review platform designed to identify bugs, security issues and code optimization opportunities.',
+      'A Next.js client and Express server for JWT-authenticated code-review requests, AI-generated findings, and saved review history.',
     architectureNote:
-      'Built on Express.js, Prisma, and React with JWT-authenticated sessions and low-latency Groq/OpenAI inference for static & semantic code analysis.',
-    stack: ['Express.js', 'React', 'Prisma', 'REST APIs', 'JWT', 'Groq/OpenAI'],
+      'The public repositories document a Next.js client, Express API, Prisma persistence with SQLite/PostgreSQL options, JWT authentication, and Groq/OpenAI-powered review.',
+    architectureSteps: [
+      'Next.js code-review interface',
+      'Express REST API',
+      'Groq / OpenAI analysis request',
+      'Prisma persistence',
+      'Review results & history',
+    ],
+    engineeringNotes: [
+      'Review findings are AI-generated suggestions and should be checked by a developer.',
+      'The repository documentation does not substantiate static-analysis or automated-test capabilities.',
+    ],
+    repositoryLinks: [
+      { label: 'Client repository', url: 'https://github.com/Samar2442/CodeSenseAI-client' },
+      { label: 'Server repository', url: 'https://github.com/Samar2442/CodeSenseAI-server' },
+    ],
+    stack: ['Next.js', 'React', 'TypeScript', 'Express.js', 'Prisma', 'SQLite / PostgreSQL', 'JWT', 'Groq / OpenAI'],
     features: [
-      'Automated detection of logic bugs and security anti-patterns',
-      'Actionable refactoring and performance optimization suggestions',
-      'Persistent review history and diff tracking via Prisma ORM',
-      'Fast multi-model inference via Groq and OpenAI APIs',
+      'JWT-based login and protected review workflows',
+      'AI-powered code-review requests with issue and suggestion output',
+      'Review history stored through Prisma',
+      'Separate client and server applications connected through REST APIs',
     ],
-    telemetry: [
-      { label: 'MODELS', value: 'Groq / OpenAI' },
-      { label: 'API', value: 'Express + Prisma' },
-      { label: 'FOCUS', value: 'Bugs & Security' },
-    ],
-    codeSnippet: {
-      filename: 'review_controller.ts',
-      language: 'typescript',
-      lines: [
-        'const analysis = await llmClient.analyzeDiff({',
-        '  diff: payload.patch,',
-        '  checks: ["security", "complexity", "edge-cases"],',
-        '});',
-        'await prisma.review.create({ data: { userId, summary: analysis.summary } });',
-      ],
-    },
-    githubUrl: 'https://github.com/Samar2442',
   },
   {
     id: 'fintrack',
-    number: '05',
+    number: '06',
     title: 'FINTRACK',
     subtitle: 'Personal Finance Management System',
-    category: 'Full Stack Application',
+    category: 'Full-Stack Web Application',
+    status: 'Public repository available; PHP and MySQL implementation',
+    problemStatement:
+      'Personal finance records benefit from a simple way to manage expenses, budgets, and spending categories.',
     summary:
-      'A personal finance application featuring expense tracking, budget management, transaction filtering and secure authentication.',
+      'A browser-based expense and budget management application with transaction management, category organization, and a financial overview.',
     architectureNote:
-      'Structured relational MySQL schema paired with RESTful backend APIs, authenticated user sessions, and responsive budget analytics.',
-    stack: ['MySQL', 'Backend APIs', 'Authentication', 'Full Stack Development'],
+      'The public repository documents an HTML/CSS/JavaScript frontend, PHP application logic, MySQL database, and Apache-based local setup.',
+    architectureSteps: [
+      'Browser interface',
+      'PHP application',
+      'MySQL records',
+      'Expense & budget views',
+    ],
+    engineeringNotes: [
+      'The repository README identifies PHP and MySQL as the implemented stack.',
+      'AI spending insights are listed as a future enhancement, not an existing feature.',
+    ],
+    repositoryLinks: [{ label: 'FinTrack repository', url: 'https://github.com/Samar2442/fin-track' }],
+    stack: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL', 'Apache'],
     features: [
-      'Categorized expense & income tracking with transaction filtering',
-      'Monthly budget thresholds and spending breakdown views',
-      'Secure user authentication and isolated financial records',
-      'Normalized MySQL schema for reliable ledger queries',
+      'User registration and authentication',
+      'Add, edit, and delete expense records',
+      'Date-based, category-based, and searchable transaction management',
+      'Budget management and financial overview dashboard',
     ],
-    telemetry: [
-      { label: 'DATABASE', value: 'MySQL' },
-      { label: 'SECURITY', value: 'Auth & Isolation' },
-      { label: 'SCOPE', value: 'Full Stack' },
-    ],
-    codeSnippet: {
-      filename: 'ledger_queries.sql',
-      language: 'sql',
-      lines: [
-        'SELECT category, SUM(amount) AS total_spent',
-        'FROM transactions',
-        'WHERE user_id = ? AND occurred_at BETWEEN ? AND ?',
-        'GROUP BY category ORDER BY total_spent DESC;',
-      ],
-    },
-    githubUrl: 'https://github.com/Samar2442',
   },
   {
     id: 'retailnova-ai',
-    number: '06',
+    number: '07',
     title: 'RETAILNOVA AI',
-    subtitle: 'Enterprise AI Retail Platform',
-    category: 'Enterprise & Real-Time Systems',
+    subtitle: 'Retail Intelligence Platform Prototype',
+    category: 'AI & Retail Systems',
+    status: 'Prototype; several integrations require configuration',
+    problemStatement:
+      'Retail operations could benefit from connected inventory, analytics, and AI-assisted workflows.',
     summary:
-      'An enterprise-oriented AI retail platform integrating inventory management, real-time updates, analytics and intelligent retail workflows.',
+      'A retail platform prototype organized into frontend, backend, and AI-service areas. Its README documents intended integrations and the setup still required for them.',
     architectureNote:
-      'Event-driven backend combining PostgreSQL + Prisma for transactional integrity, Redis for low-latency state, and Socket.IO for live inventory synchronization.',
-    stack: ['PostgreSQL', 'Prisma', 'Socket.IO', 'Redis', 'AI Integration'],
+      'The repository describes a Next.js frontend, backend services, Python AI services, PostgreSQL/Prisma, Redis, and Socket.IO. The README notes that API keys, databases, and service connections must be configured before those integrations work.',
+    architectureSteps: [
+      'Next.js frontend',
+      'Backend services',
+      'Python AI-service area',
+      'PostgreSQL / Prisma',
+      'Redis & Socket.IO (setup-dependent)',
+    ],
+    engineeringNotes: [
+      'The README lists AI, real-time, database, and cache setup steps; these are presented as integration areas, not verified live capabilities.',
+      'No production deployment or real-time performance claim is made here.',
+    ],
+    repositoryLinks: [{ label: 'RetailNova AI repository', url: 'https://github.com/Samar2442/Retailnova-ai' }],
+    featureLabel: 'Documented integration areas',
+    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis', 'Socket.IO', 'Python AI services'],
     features: [
-      'Real-time inventory synchronization across clients via Socket.IO',
-      'Redis-backed caching and event pub/sub for high-concurrency updates',
-      'AI-assisted demand insights and retail workflow automation',
-      'Strongly typed PostgreSQL data layer managed with Prisma ORM',
+      'Authentication and API integration',
+      'AI-service integration points',
+      'Real-time event workflow setup',
+      'PostgreSQL and Redis service configuration',
     ],
-    telemetry: [
-      { label: 'REALTIME', value: 'Socket.IO + Redis' },
-      { label: 'DATA', value: 'PostgreSQL / Prisma' },
-      { label: 'TIER', value: 'Enterprise AI' },
-    ],
-    codeSnippet: {
-      filename: 'inventory_events.ts',
-      language: 'typescript',
-      lines: [
-        'await prisma.inventory.update({ where: { sku }, data: { stock: { decrement: qty } } });',
-        'await redis.del(`sku:${sku}:snapshot`);',
-        'io.to(storeRoom).emit("inventory:updated", { sku, delta: -qty });',
-      ],
-    },
-    githubUrl: 'https://github.com/Samar2442',
   },
 ];
 
 export const ENGINEERING_PRINCIPLES = [
   {
     index: '01',
-    title: 'Security by Architecture',
+    title: 'Secure by design',
     description:
-      'Threat modeling, least-privilege authentication, and input validation belong at the foundation of every system—not as an afterthought.',
+      'Build with clear trust boundaries, least privilege, input validation, and explicit authorization from the start.',
   },
   {
     index: '02',
-    title: 'Grounded Intelligence',
+    title: 'Evidence over assumptions',
     description:
-      'AI systems should be verifiable and deterministic where it counts: retrieval-augmented pipelines, structured extraction, and traceable outputs.',
+      'Prefer observable behavior, traceable sources, and explainable decisions—especially when AI or security tooling is involved.',
   },
   {
     index: '03',
-    title: 'Systems-Level Craft',
+    title: 'Modular systems',
     description:
-      'From Rust CLI runtimes and indexed SQL schemas to 60fps interfaces, every layer is engineered for clarity, performance, and maintainability.',
+      'Keep interfaces, APIs, data models, and runtimes understandable so each layer can evolve without obscuring the whole system.',
+  },
+  {
+    index: '04',
+    title: 'Small, verifiable steps',
+    description:
+      'Deliver in focused increments, document important trade-offs, and validate behavior before presenting a feature as complete.',
   },
 ];
 
@@ -404,8 +489,8 @@ export const EDUCATION = {
   institution: 'University Institute of Technology, Burdwan University',
   degree: 'Bachelor of Engineering in Information Technology',
   expectedGraduation: '2028',
-  sgpa: '9.09 / 10.0',
-  sgpaNote: 'Current verified SGPA from academic record',
+  sgpa: '9.19 / 10.0',
+  sgpaNote: 'Latest reported fifth-semester SGPA',
 };
 
 export const CERTIFICATIONS: CertificationItem[] = [
@@ -432,26 +517,15 @@ export const CERTIFICATIONS: CertificationItem[] = [
 ];
 
 export const HACKATHON_HIGHLIGHTS = {
-  headlineCount: '5+',
-  headlineLabel: 'National-Level Hackathons',
+  headlineCount: 'National-level',
+  headlineLabel: 'Hackathon Participation',
   summary:
-    'Active competitor across 5+ national-level hackathons, translating complex problem statements into working full-stack and AI-powered prototypes under tight time constraints.',
-  capabilities: [
+    'Hackathon project work is represented only where an event is named in the available project record. No awards or competition results are claimed.',
+  events: [
     {
-      title: 'Problem Analysis',
-      detail: 'Deconstructing ambiguous real-world problem statements into scoped, high-impact technical architectures.',
-    },
-    {
-      title: 'Rapid Prototyping',
-      detail: 'Shipping functional end-to-end MVPs with clean APIs, databases, and responsive interfaces within 24–48 hours.',
-    },
-    {
-      title: 'AI & Security Integration',
-      detail: 'Embedding RAG pipelines, LLM reasoning, and secure auth flows into live hackathon builds.',
-    },
-    {
-      title: 'Team Collaboration & Pitching',
-      detail: 'Coordinating across backend, frontend, and presentation tracks to deliver clear technical demos.',
+      name: 'Techlavya Ignite Hack Vengers',
+      project: 'RetailNova AI',
+      outcome: 'Project participation; no award/result listed',
     },
   ],
 };

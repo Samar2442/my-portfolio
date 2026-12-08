@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Cpu, Layers, Lock, ShieldCheck } from 'lucide-react';
-import { PROFILE } from '../data/portfolioData';
+import { ArrowDownRight, Cpu, Layers, Lock, ShieldCheck } from 'lucide-react';
+import portrait from '../assets/mypic.png';
+import { EDUCATION, PROFILE } from '../data/portfolioData';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -14,7 +15,11 @@ const DOMAIN_PILLARS = [
   { icon: Lock, label: 'Digital Forensics', detail: 'Deterministic tooling & chain-of-custody runtimes' },
 ];
 
-export const AboutSection: React.FC = () => {
+interface AboutSectionProps {
+  onNavigate?: (id: string) => void;
+}
+
+export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const leftRef = useRef<HTMLDivElement>(null);
   const rightRef = useRef<HTMLDivElement>(null);
@@ -96,6 +101,19 @@ export const AboutSection: React.FC = () => {
                 <p key={idx}>{paragraph}</p>
               ))}
             </div>
+
+            <p className="mt-6 max-w-2xl border-l border-[#1558C9] pl-4 text-sm leading-relaxed text-[#F5F7FF] sm:text-base">
+              Information Technology engineering student at {EDUCATION.institution}, graduating in {EDUCATION.expectedGraduation}. Interested in building useful software with secure, understandable foundations.
+            </p>
+
+            <button
+              type="button"
+              onClick={() => onNavigate?.('experience')}
+              className="mt-8 inline-flex items-center gap-2 rounded-full border border-[#D4FF24]/35 bg-[#D4FF24]/[0.06] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#D4FF24] transition hover:border-[#D4FF24] hover:bg-[#D4FF24] hover:text-[#030407]"
+            >
+              Explore my journey
+              <ArrowDownRight className="h-4 w-4" />
+            </button>
           </div>
 
           {/* Right: Interactive 3D Cobalt Composition */}
@@ -125,9 +143,30 @@ export const AboutSection: React.FC = () => {
                   </p>
                 </div>
                 <span className="rounded-lg border border-[#D4FF24]/30 bg-[#D4FF24]/10 px-2.5 py-1 font-mono text-[11px] text-[#D4FF24]">
-                  B.E. IT &apos;28
+                  B.E. IT · &apos;{EDUCATION.expectedGraduation.slice(-2)}
                 </span>
               </div>
+
+              <figure className="relative mb-5 h-72 overflow-hidden rounded-2xl border border-white/10 bg-[#030407] sm:h-80">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_55%,rgba(21,88,201,0.28),transparent_65%)]"
+                />
+                <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_50%,#030407_100%)]" />
+                <img
+                  src={portrait}
+                  alt="Portrait of Samaresh Debnath"
+                  className="absolute bottom-0 left-1/2 h-[160%] w-auto max-w-none -translate-x-1/2 object-contain drop-shadow-[0_0_24px_rgba(21,88,201,0.22)]"
+                />
+                <figcaption className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5F7FF]">
+                    Full-stack · Security · AI
+                  </span>
+                  <span className="rounded-full border border-[#D4FF24]/30 bg-[#030407]/80 px-2.5 py-1 font-mono text-[10px] text-[#D4FF24]">
+                    {EDUCATION.sgpa} SGPA*
+                  </span>
+                </figcaption>
+              </figure>
 
               <div className="relative space-y-3.5">
                 {DOMAIN_PILLARS.map((pillar) => {
@@ -150,6 +189,9 @@ export const AboutSection: React.FC = () => {
                   );
                 })}
               </div>
+              <p className="relative mt-4 text-[10px] leading-relaxed text-[#9299AA]">
+                *Latest reported fifth-semester SGPA.
+              </p>
             </div>
           </div>
         </div>

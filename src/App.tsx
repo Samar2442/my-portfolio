@@ -79,7 +79,7 @@ export function App() {
       <main className="relative z-10">
         <HeroSection onNavigate={handleNavigate} />
         <div className="portfolio-rest">
-          <AboutSection />
+          <AboutSection onNavigate={handleNavigate} />
           <ExpertiseSection />
           <ExperienceSection />
           <ProjectsSection />

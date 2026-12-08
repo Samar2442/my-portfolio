@@ -9,17 +9,19 @@ gsap.registerPlugin(ScrollTrigger);
 
 export const AchievementsSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const blockRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const blockRefs = useRef<(HTMLElement | null)[]>([]);
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     if (reducedMotion || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      const valid = blockRefs.current.filter(Boolean);
+      const blocks = blockRefs.current.filter(Boolean);
+      if (blocks.length === 0) return;
+
       gsap.fromTo(
-        valid,
-        { y: 55, opacity: 0.15 },
+        blocks,
+        { y: 40, opacity: 0.25 },
         {
           y: 0,
           opacity: 1,
@@ -43,122 +45,114 @@ export const AchievementsSection: React.FC = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12">
           <div className="mb-4 flex items-center gap-3">
-            <span className="h-[1px] w-8 bg-[#C6F36A]" />
-            <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#C6F36A]">
-              06 // Hackathons, Education &amp; Credentials
+            <span className="h-px w-8 bg-[#D4FF24]" />
+            <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#D4FF24]">
+              06 // Education &amp; Recognition
             </span>
           </div>
-          <h2 className="font-display text-3xl font-bold text-[#F4F5F0] sm:text-5xl">
-            Academic foundation &amp; competitive prototyping.
+          <h2 className="font-display text-3xl font-semibold text-[#F5F7FF] sm:text-5xl">
+            A foundation for the work ahead.
           </h2>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-12">
-          {/* Hackathons & Activities */}
-          <div
-            ref={(el) => {
-              blockRefs.current[0] = el;
+          <article
+            ref={(element) => {
+              blockRefs.current[0] = element;
             }}
             className="glass-panel-elevated rounded-3xl p-6 sm:p-8 lg:col-span-7"
           >
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#C6F36A]/35 bg-[#C6F36A]/10 text-[#C6F36A]">
-                  <Trophy className="h-5 w-5" />
-                </div>
-                <div>
-                  <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#A5AAA5]">
-                    Hackathons &amp; Activities
-                  </span>
-                  <h3 className="font-display text-2xl font-bold text-[#F4F5F0]">
-                    {HACKATHON_HIGHLIGHTS.headlineCount} {HACKATHON_HIGHLIGHTS.headlineLabel}
-                  </h3>
-                </div>
+            <div className="flex items-center gap-3 border-b border-white/10 pb-5">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#D4FF24]/35 bg-[#D4FF24]/10 text-[#D4FF24]">
+                <Trophy className="h-5 w-5" />
+              </div>
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9299AA]">
+                  Hackathon project
+                </span>
+                <h3 className="font-display text-xl font-bold text-[#F5F7FF] sm:text-2xl">
+                  {HACKATHON_HIGHLIGHTS.headlineCount} {HACKATHON_HIGHLIGHTS.headlineLabel}
+                </h3>
               </div>
             </div>
 
-            <p className="mt-5 text-sm leading-relaxed text-[#A5AAA5]">
+            <p className="mt-5 text-sm leading-relaxed text-[#9299AA]">
               {HACKATHON_HIGHLIGHTS.summary}
             </p>
 
-            <div className="mt-6 grid gap-3.5 sm:grid-cols-2">
-              {HACKATHON_HIGHLIGHTS.capabilities.map((cap) => (
-                <div
-                  key={cap.title}
-                  className="rounded-2xl border border-white/10 bg-[#111416]/75 p-4"
-                >
-                  <h4 className="font-display text-sm font-semibold text-[#F4F5F0]">
-                    {cap.title}
-                  </h4>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#A5AAA5]">
-                    {cap.detail}
+            <ul className="mt-6 space-y-3">
+              {HACKATHON_HIGHLIGHTS.events.map((event) => (
+                <li key={event.name} className="rounded-2xl border border-white/10 bg-[#030407]/60 p-4 sm:p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h4 className="font-display text-lg font-semibold text-[#F5F7FF]">{event.name}</h4>
+                    <span className="rounded-full border border-[#1558C9]/35 px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-[#7EA7F2]">
+                      Participation
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm text-[#9299AA]">Project: {event.project}</p>
+                  <p className="mt-1 text-xs text-[#9299AA]">{event.outcome}</p>
+                  <p className="mt-3 border-t border-white/10 pt-3 text-[10px] leading-relaxed text-[#9299AA]">
+                    Event details are shown as recorded in the project repository; no award is claimed.
                   </p>
-                </div>
+                </li>
               ))}
-            </div>
-          </div>
+            </ul>
+          </article>
 
-          {/* Education & Certifications */}
           <div
-            ref={(el) => {
-              blockRefs.current[1] = el;
+            ref={(element) => {
+              blockRefs.current[1] = element;
             }}
             className="flex flex-col gap-6 lg:col-span-5"
           >
-            {/* Education Card */}
-            <div className="glass-panel-elevated rounded-3xl p-6 sm:p-7">
-              <div className="mb-4 flex items-center justify-between">
+            <article className="glass-panel-elevated rounded-3xl p-6 sm:p-7">
+              <div className="mb-4 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <GraduationCap className="h-5 w-5 text-[#79A9A0]" />
-                  <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#79A9A0]">
+                  <GraduationCap className="h-5 w-5 text-[#1558C9]" />
+                  <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#7EA7F2]">
                     Education
                   </span>
                 </div>
-                <span className="rounded-lg border border-white/10 bg-[#111416] px-2.5 py-1 font-mono text-[11px] text-[#A5AAA5]">
+                <span className="rounded-lg border border-white/10 bg-[#030407] px-2.5 py-1 font-mono text-[10px] text-[#9299AA]">
                   Class of {EDUCATION.expectedGraduation}
                 </span>
               </div>
 
-              <h3 className="font-display text-xl font-bold text-[#F4F5F0]">
+              <h3 className="font-display text-xl font-bold text-[#F5F7FF]">
                 {EDUCATION.institution}
               </h3>
-              <p className="mt-1 text-sm text-[#A5AAA5]">{EDUCATION.degree}</p>
-
-              <div className="mt-5 flex items-baseline justify-between rounded-2xl border border-[#C6F36A]/25 bg-[#C6F36A]/8 px-4 py-3">
-                <span className="font-mono text-xs uppercase tracking-wider text-[#A5AAA5]">
-                  Verified SGPA
+              <p className="mt-1 text-sm leading-relaxed text-[#9299AA]">{EDUCATION.degree}</p>
+              <div className="mt-5 flex flex-wrap items-end justify-between gap-2 rounded-2xl border border-[#D4FF24]/25 bg-[#D4FF24]/[0.05] px-4 py-3">
+                <span className="max-w-[12rem] font-mono text-[9px] uppercase leading-relaxed tracking-wider text-[#9299AA]">
+                  {EDUCATION.sgpaNote}
                 </span>
-                <span className="font-display text-2xl font-bold text-[#C6F36A]">
-                  {EDUCATION.sgpa}
-                </span>
+                <span className="font-display text-2xl font-bold text-[#D4FF24]">{EDUCATION.sgpa}</span>
               </div>
-            </div>
+            </article>
 
-            {/* Certifications Card */}
-            <div className="glass-panel rounded-3xl p-6 sm:p-7">
+            <article className="glass-panel rounded-3xl p-6 sm:p-7">
               <div className="mb-4 flex items-center gap-2.5">
-                <Award className="h-5 w-5 text-[#C6F36A]" />
-                <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#C6F36A]">
+                <Award className="h-5 w-5 text-[#D4FF24]" />
+                <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#D4FF24]">
                   Certifications &amp; Training
                 </span>
               </div>
-
               <ul className="space-y-3">
-                {CERTIFICATIONS.map((cert) => (
+                {CERTIFICATIONS.map((certification) => (
                   <li
-                    key={cert.title}
-                    className="rounded-xl border border-white/5 bg-[#111416]/70 px-4 py-3 transition hover:border-white/15"
+                    key={certification.title}
+                    className="rounded-xl border border-white/[0.06] bg-[#030407]/55 px-4 py-3 transition hover:border-[#1558C9]/45"
                   >
-                    <p className="font-display text-sm font-semibold text-[#F4F5F0]">
-                      {cert.title}
+                    <p className="font-display text-sm font-semibold text-[#F5F7FF]">
+                      {certification.title}
                     </p>
-                    <p className="mt-0.5 font-mono text-[11px] text-[#A5AAA5]">
-                      {cert.issuer} &bull; {cert.domain}
+                    <p className="mt-0.5 font-mono text-[10px] leading-relaxed text-[#9299AA]">
+                      {certification.issuer} · {certification.domain}
                     </p>
                   </li>
                 ))}
               </ul>
-            </div>
+            </article>
           </div>
         </div>
       </div>

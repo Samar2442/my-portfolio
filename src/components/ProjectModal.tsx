@@ -1,7 +1,8 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Code2, ExternalLink, Layers, X } from 'lucide-react';
+import { ChevronRight, ExternalLink, Layers, X } from 'lucide-react';
 import type { ProjectItem } from '../data/portfolioData';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -9,129 +10,233 @@ interface ProjectModalProps {
 }
 
 export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const reducedMotion = useReducedMotion();
+
   useEffect(() => {
     if (!project) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+
+    const previousFocus = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose();
+        return;
+      }
+
+      if (event.key !== 'Tab' || !dialogRef.current) return;
+      const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), a[href]'
+      );
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
+
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus();
+    };
   }, [project, onClose]);
 
   return (
     <AnimatePresence>
       {project && (
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={reducedMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          exit={reducedMotion ? undefined : { opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#030407]/85 p-3 backdrop-blur-md sm:p-5"
         >
           <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.97 }}
+            ref={dialogRef}
+            initial={reducedMotion ? false : { opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.97 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            onClick={(e) => e.stopPropagation()}
+            exit={reducedMotion ? undefined : { opacity: 0, y: 16, scale: 0.98 }}
+            transition={{ duration: reducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+            onClick={(event) => event.stopPropagation()}
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
-            className="glass-panel-elevated relative max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-3xl p-6 shadow-[0_30px_90px_rgba(0,0,0,0.7)] sm:p-8"
+            className="glass-panel-elevated relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-white/10 p-5 shadow-[0_30px_90px_rgba(0,0,0,0.7)] sm:p-8"
           >
             <button
+              ref={closeButtonRef}
               type="button"
               onClick={onClose}
               aria-label="Close project details"
-              className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-[#111416] text-[#A5AAA5] transition hover:border-[#C6F36A]/45 hover:text-[#F4F5F0]"
+              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#030407] text-[#9299AA] transition hover:border-[#D4FF24]/45 hover:text-[#F5F7FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D4FF24] sm:right-6 sm:top-6"
             >
               <X className="h-4 w-4" />
             </button>
 
-            <div className="pr-10">
-              <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#C6F36A]">
+            <header className="pr-12">
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#D4FF24]">
                 PROJECT {project.number} // {project.category}
               </span>
-              <h3 id="project-modal-title" className="mt-2 font-display text-3xl font-bold text-[#F4F5F0]">
+              <h2 id="project-modal-title" className="mt-2 font-display text-3xl font-bold text-[#F5F7FF] sm:text-4xl">
                 {project.title}
-              </h3>
-              <p className="mt-1 font-display text-base text-[#79A9A0]">{project.subtitle}</p>
-            </div>
-
-            <p className="mt-5 text-sm leading-relaxed text-[#A5AAA5] sm:text-base">
-              {project.summary}
-            </p>
-
-            {/* Architecture Note */}
-            <div className="mt-6 rounded-2xl border border-white/10 bg-[#111416]/85 p-4">
-              <div className="mb-2 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#F4F5F0]">
-                <Layers className="h-3.5 w-3.5 text-[#C6F36A]" />
-                <span>System Architecture</span>
-              </div>
-              <p className="text-xs leading-relaxed text-[#A5AAA5] sm:text-sm">
-                {project.architectureNote}
+              </h2>
+              <p className="mt-1 font-display text-base text-[#9299AA]">{project.subtitle}</p>
+              <p className="mt-4 inline-flex max-w-full rounded-full border border-[#1558C9]/35 bg-[#1558C9]/[0.08] px-3 py-1.5 font-mono text-[10px] leading-relaxed text-[#B8C9E8]">
+                {project.status}
               </p>
+            </header>
+
+            <div className="mt-7 grid gap-5 md:grid-cols-2">
+              <section className="rounded-2xl border border-white/10 bg-[#030407]/55 p-5">
+                <h3 className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#1558C9]">
+                  Problem space
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#F5F7FF]">
+                  {project.problemStatement}
+                </p>
+              </section>
+              <section className="rounded-2xl border border-white/10 bg-[#030407]/55 p-5">
+                <h3 className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#1558C9]">
+                  Overview
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#9299AA]">
+                  {project.summary}
+                </p>
+              </section>
             </div>
 
-            {/* Key Features */}
-            <div className="mt-6">
-              <h4 className="font-mono text-xs uppercase tracking-[0.18em] text-[#6E7470]">
-                Key Capabilities
-              </h4>
-              <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
-                {project.features.map((feat, idx) => (
+            <section className="mt-6 rounded-2xl border border-[#1558C9]/25 bg-[#070A12]/80 p-5 sm:p-6">
+              <div className="mb-4 flex items-center gap-2">
+                <Layers className="h-4 w-4 text-[#D4FF24]" />
+                <h3 className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#F5F7FF]">
+                  Conceptual architecture
+                </h3>
+              </div>
+              <p className="mb-5 text-xs leading-relaxed text-[#9299AA]">{project.architectureNote}</p>
+              <ol className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                {project.architectureSteps.map((step, index) => (
                   <li
-                    key={idx}
-                    className="flex items-start gap-2.5 rounded-xl border border-white/5 bg-white/[0.02] p-3 text-xs text-[#F4F5F0]"
+                    key={step}
+                    className="flex min-h-14 items-center gap-2 rounded-xl border border-white/[0.08] bg-[#030407]/75 px-3 py-2.5"
                   >
-                    <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C6F36A]" />
-                    <span>{feat}</span>
+                    <span className="font-mono text-[9px] text-[#1558C9]">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span className="text-xs leading-relaxed text-[#F5F7FF]">{step}</span>
+                    {index < project.architectureSteps.length - 1 && (
+                      <ChevronRight aria-hidden="true" className="ml-auto h-3 w-3 shrink-0 text-[#9299AA]" />
+                    )}
                   </li>
                 ))}
-              </ul>
-            </div>
+              </ol>
+              <p className="mt-4 text-[10px] text-[#9299AA]">
+                Architecture sketch based on the available repository or portfolio description; not a live system screenshot.
+              </p>
+            </section>
 
-            {/* Code Preview */}
-            <div className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-[#0B0D0F]">
-              <div className="flex items-center justify-between border-b border-white/10 bg-[#111416] px-4 py-2.5">
-                <div className="flex items-center gap-2">
-                  <Code2 className="h-3.5 w-3.5 text-[#79A9A0]" />
-                  <span className="font-mono text-[11px] text-[#A5AAA5]">
-                    {project.codeSnippet.filename}
-                  </span>
+            <div className="mt-6 grid gap-6 lg:grid-cols-2">
+              <section>
+                <h3 className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9299AA]">
+                  {project.featureLabel ?? 'Key capabilities'}
+                </h3>
+                <ul className="mt-3 space-y-2.5">
+                  {project.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="flex items-start gap-2.5 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3 text-xs leading-relaxed text-[#F5F7FF]"
+                    >
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4FF24]" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <section>
+                <h3 className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9299AA]">
+                  Engineering notes
+                </h3>
+                <ul className="mt-3 space-y-2.5">
+                  {project.engineeringNotes.map((note) => (
+                    <li
+                      key={note}
+                      className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3 text-xs leading-relaxed text-[#9299AA]"
+                    >
+                      {note}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-4">
+                  <h4 className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9299AA]">
+                    Technology
+                  </h4>
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    {project.stack.map((technology) => (
+                      <span
+                        key={technology}
+                        className="rounded-lg border border-white/10 bg-[#111416] px-2.5 py-1 font-mono text-[10px] text-[#F5F7FF]"
+                      >
+                        {technology}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <span className="font-mono text-[10px] uppercase text-[#6E7470]">
-                  {project.codeSnippet.language}
-                </span>
-              </div>
-              <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[#F4F5F0]">
-                <code>{project.codeSnippet.lines.join('\n')}</code>
-              </pre>
+              </section>
             </div>
 
-            {/* Stack & GitHub */}
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
-              <div className="flex flex-wrap gap-1.5">
-                {project.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-lg border border-white/10 bg-[#171B1D] px-2.5 py-1 font-mono text-[11px] text-[#A5AAA5]"
-                  >
-                    {tech}
+            <footer className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+              <div className="max-w-xl">
+                <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#1558C9]">
+                  Contribution context
+                </p>
+                <p className="mt-1 text-[10px] leading-relaxed text-[#9299AA]">
+                  Individual task breakdown and live-demo availability are not documented in the linked or supplied project materials.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {project.repositoryLinks.length > 0 ? (
+                  project.repositoryLinks.map((repository) => (
+                    <a
+                      key={repository.url}
+                      href={repository.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-xl bg-[#D4FF24] px-3.5 py-2 font-mono text-[10px] font-semibold text-[#030407] transition hover:bg-[#F5F7FF]"
+                    >
+                      {repository.label}
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  ))
+                ) : (
+                  <span className="rounded-xl border border-white/10 px-3.5 py-2 font-mono text-[10px] text-[#9299AA]">
+                    No public repository linked
                   </span>
-                ))}
+                )}
+                {project.liveDemoUrl && (
+                  <a
+                    href={project.liveDemoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-3.5 py-2 font-mono text-[10px] text-[#F5F7FF] transition hover:border-[#1558C9]"
+                  >
+                    Live demo
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
               </div>
-
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#C6F36A] px-4 py-2 font-mono text-xs font-semibold text-[#0B0D0F] transition hover:bg-[#A8D84E]"
-              >
-                <span>GitHub Profile</span>
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-            </div>
+            </footer>
           </motion.div>
         </motion.div>
       )}
