@@ -740,30 +740,75 @@
 
 @media (max-width: 640px) {
   .identity-hero {
-    min-height: 580px;
+    min-height: 100svh;
+    height: 100svh;
+  }
+
+  .hero-copy {
+    top: 78px;
+    bottom: 18px;
+    left: 20px;
+    right: 20px;
+    width: auto;
+    max-width: none;
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.2em;
   }
 
   .hero-copy h1 {
-    font-size: clamp(1.65rem, 7.2vw, 2.4rem);
+    margin: 10px 0 10px;
+    font-size: clamp(1.85rem, 8.2vw, 2.5rem);
+    line-height: 1.08;
   }
 
   .hero-description {
-    max-width: 310px;
-    font-size: 12px;
+    max-width: 340px;
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+
+  .hero-sequence {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 100%;
+    transform: translateX(-50%);
+    margin-top: 0;
+    text-align: center;
+    z-index: 7;
+  }
+
+  .hero-sequence-line {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: #9299aa;
+  }
+
+  .hero-location {
+    display: none;
   }
 
   .portrait-stage {
-    width: 120vw;
-    height: 88svh;
-    bottom: 0;
+    width: 205vw;
+    height: 96svh;
+    bottom: -2%;
+    left: 48.5%;
   }
 
   .hero-portrait {
-    transform: scale(1.65);
+    transform: scale(1.42);
+  }
+
+  .identity-contrast-backdrop {
+    height: 140px;
   }
 
   .identity-wordmark {
-    bottom: 58px;
+    bottom: 50px;
   }
 
   .identity-title {
@@ -791,13 +836,60 @@
   }
 
   .hero-scroll-cue {
+    top: 78px;
     right: 20px;
-    bottom: 28px;
-    gap: 8px;
+    bottom: auto;
+    gap: 6px;
   }
 
   .hero-scroll-label {
     display: none;
+  }
+
+  /* Mobile Screen 2: Dark editorial introduction matching reference */
+  .about-intro {
+    padding: 44px 20px 48px;
+    background: #030407;
+    color: #f5f7ff;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .about-intro__inner {
+    text-align: left;
+  }
+
+  .about-intro__copy {
+    color: #f5f7ff;
+    font-size: 1.25rem;
+    line-height: 1.48;
+  }
+
+  .about-intro__copy span {
+    text-decoration-color: #d4ff24;
+  }
+
+  .about-intro__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .about-intro__actions button {
+    width: 100%;
+    min-height: 46px;
+    border-radius: 999px;
+    font-size: 12px;
+  }
+
+  .about-intro__actions button:not(:first-child) {
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #f5f7ff;
+  }
+
+  .about-intro__actions button:last-child {
+    border-color: transparent;
+    color: #f5f7ff;
   }
 }
 

@@ -95,10 +95,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
           </div>
 
           {/* Connect CTA + Mobile Toggle */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <MagneticButton
               onClick={() => handleNavClick('contact')}
-              className="hidden items-center gap-2 rounded-xl border border-[#D4FF24]/45 bg-[#D4FF24] px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#030407] transition hover:border-[#D4FF24] hover:bg-[#D4FF24]/90 sm:inline-flex"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#D4FF24]/45 bg-[#D4FF24] px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#030407] transition hover:border-[#D4FF24] hover:bg-[#D4FF24]/90 sm:gap-2 sm:rounded-xl sm:px-3.5 sm:text-[11px]"
             >
               <span>Let&apos;s Connect</span>
               <ArrowUpRight className="h-3.5 w-3.5" />

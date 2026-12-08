@@ -184,6 +184,36 @@
   background: #D4FF24;
 }
 
+/* Mobile-only layout polish (<= 640px) — laptop/desktop untouched */
+@media (max-width: 640px) {
+  .portfolio-header {
+    top: 10px;
+    padding-right: 14px !important;
+    padding-left: 14px !important;
+  }
+
+  #about-details {
+    padding-top: 48px;
+    padding-bottom: 56px;
+  }
+
+  #about-details figure {
+    height: 180px;
+    border-radius: 16px;
+  }
+
+  #expertise {
+    padding-top: 48px;
+    padding-bottom: 56px;
+  }
+
+  #expertise [data-skill-card] {
+    border-top: 2px solid rgba(212, 255, 36, 0.75);
+    border-radius: 16px;
+    padding: 18px;
+  }
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
