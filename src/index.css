@@ -42,7 +42,7 @@
   margin-top: 0;
   overflow: hidden;
   border-radius: 0;
-  background: #030407;
+  background: transparent;
 }
 
 .portfolio-header {
@@ -169,6 +169,68 @@
   animation: beamDrift 16s ease-in-out infinite;
 }
 
+/* Clean, sharp cyber-tech atmospheric lighting (no heavy blur patches) */
+.cyber-lighting-base {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 46% 52% at 50% 64%,
+      rgba(21, 88, 201, 0.2) 0%,
+      rgba(21, 88, 201, 0.06) 44%,
+      transparent 74%
+    ),
+    radial-gradient(
+      circle at 6% 86%,
+      rgba(212, 255, 36, 0.06) 0%,
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 94% 16%,
+      rgba(212, 255, 36, 0.045) 0%,
+      transparent 34%
+    );
+}
+
+.cyber-grid-plane {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(21, 88, 201, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 88, 201, 0.12) 1px, transparent 1px);
+  background-size: 76px 76px;
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 35%, transparent 92%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 35%, transparent 92%);
+  will-change: transform;
+}
+
+.cyber-perspective-floor {
+  position: absolute;
+  left: -15%;
+  right: -15%;
+  bottom: -18%;
+  height: 54vh;
+  background-image:
+    linear-gradient(to right, rgba(21, 88, 201, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 88, 201, 0.22) 1px, transparent 1px);
+  background-size: 64px 48px;
+  transform: perspective(680px) rotateX(64deg);
+  transform-origin: center bottom;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
+  animation: perspectiveGridDrift 18s linear infinite;
+  will-change: background-position;
+}
+
+@keyframes perspectiveGridDrift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 96px;
+  }
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
@@ -221,5 +283,9 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .cyber-perspective-floor {
+    animation: none !important;
   }
 }

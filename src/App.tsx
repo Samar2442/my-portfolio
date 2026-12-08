@@ -3,6 +3,7 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CustomCursor } from './components/CustomCursor';
+import { AmbientBackdrop } from './components/AmbientBackdrop';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './sections/HeroSection';
 import { AboutSection } from './sections/AboutSection';
@@ -70,6 +71,9 @@ export function App() {
 
   return (
     <div className="portfolio-shell">
+      {/* Site-Wide Animated Atmospheric Lighting */}
+      <AmbientBackdrop />
+
       {/* Precision Custom Cursor */}
       <CustomCursor />
 
