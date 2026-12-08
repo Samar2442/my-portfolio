@@ -231,9 +231,15 @@
   }
 }
 
-/* Custom scrollbar */
+/* Custom scrollbar (vertical & horizontal) */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #1558C9 #030407;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
   background: #030407;
@@ -244,6 +250,94 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #D4FF24;
+}
+
+/* Custom interactive horizontal scrollbar */
+body.is-x-scrollbar-dragging {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.x-scrollbar-shell {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  left: max(16px, env(safe-area-inset-left, 0px));
+  z-index: 45;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.x-scrollbar-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(100%, 420px);
+  height: 18px;
+  padding: 0 2px;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: pan-x;
+  outline: none;
+}
+
+.x-scrollbar-track::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 9999px;
+  background: rgba(3, 4, 7, 0.84);
+  backdrop-filter: blur(8px);
+  transition: height 180ms ease, border-color 180ms ease;
+}
+
+.x-scrollbar-track:hover::before,
+.x-scrollbar-track:focus-visible::before,
+.x-scrollbar-shell.is-dragging .x-scrollbar-track::before {
+  height: 5px;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.x-scrollbar-thumb {
+  position: absolute;
+  height: 4px;
+  border-radius: 9999px;
+  background: #1558C9;
+  cursor: grab;
+  touch-action: none;
+  transition: background-color 180ms ease, height 180ms ease;
+}
+
+.x-scrollbar-track:hover .x-scrollbar-thumb,
+.x-scrollbar-track:focus-visible .x-scrollbar-thumb {
+  height: 6px;
+  background: #D4FF24;
+}
+
+.x-scrollbar-shell.is-dragging .x-scrollbar-thumb {
+  height: 6px;
+  background: #D4FF24;
+  cursor: grabbing;
+}
+
+.x-scrollbar-tick {
+  position: absolute;
+  width: 1px;
+  height: 8px;
+  background: rgba(146, 153, 170, 0.35);
+  pointer-events: none;
+}
+
+.x-scrollbar-tick--start {
+  left: 0;
+}
+
+.x-scrollbar-tick--end {
+  right: 0;
 }
 
 /* Mobile-only layout polish (<= 640px) — laptop/desktop untouched */

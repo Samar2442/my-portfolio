@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CustomCursor } from './components/CustomCursor';
 import { AmbientBackdrop } from './components/AmbientBackdrop';
+import { HorizontalScrollbar } from './components/HorizontalScrollbar';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './sections/HeroSection';
 import { AboutSection } from './sections/AboutSection';
@@ -76,6 +77,9 @@ export function App() {
 
       {/* Precision Custom Cursor */}
       <CustomCursor />
+
+      {/* Custom Horizontal Scrollbar (renders dynamically when horizontal overflow exists) */}
+      <HorizontalScrollbar />
 
       {/* Floating Navigation */}
       <Navbar onNavigate={handleNavigate} />
