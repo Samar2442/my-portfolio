@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, ChevronRight, ExternalLink, Layers } from 'lucide-react';
@@ -154,6 +154,8 @@ export const ProjectsSection: React.FC = () => {
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const reducedMotion = useReducedMotion();
+  const handleCloseProject = useCallback(() => setSelectedProject(null), []);
+  const handleSelectProject = useCallback((project: ProjectItem) => setSelectedProject(project), []);
 
   useEffect(() => {
     if (reducedMotion || !sectionRef.current) return;
@@ -190,7 +192,7 @@ export const ProjectsSection: React.FC = () => {
             <div className="mb-4 flex items-center gap-3">
               <span className="h-px w-8 bg-[#D4FF24]" />
               <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#D4FF24]">
-                04 // Selected Work
+                05 // Selected Work
               </span>
             </div>
             <h2 className="font-display text-3xl font-semibold text-[#F5F7FF] sm:text-5xl">
@@ -207,7 +209,7 @@ export const ProjectsSection: React.FC = () => {
             <ProjectCard
               key={project.id}
               project={project}
-              onSelect={setSelectedProject}
+              onSelect={handleSelectProject}
               cardRef={(element) => {
                 cardsRef.current[index] = element;
               }}
@@ -218,7 +220,9 @@ export const ProjectsSection: React.FC = () => {
 
       <ProjectModal
         project={selectedProject}
-        onClose={() => setSelectedProject(null)}
+        projects={PROJECTS}
+        onClose={handleCloseProject}
+        onSelectProject={handleSelectProject}
       />
     </section>
   );

@@ -1,18 +1,36 @@
 import React, { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronRight, ExternalLink, Layers, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ExternalLink, Layers, X } from 'lucide-react';
 import type { ProjectItem } from '../data/portfolioData';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
+  projects: ProjectItem[];
   onClose: () => void;
+  onSelectProject: (project: ProjectItem) => void;
 }
 
-export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
+export const ProjectModal: React.FC<ProjectModalProps> = ({
+  project,
+  projects,
+  onClose,
+  onSelectProject,
+}) => {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const reducedMotion = useReducedMotion();
+  const projectIndex = project ? projects.findIndex((item) => item.id === project.id) : -1;
+  const [architectureSelection, setArchitectureSelection] = React.useState<{
+    projectId: string;
+    index: number;
+  } | null>(null);
+  const selectedArchitectureStep =
+    project && architectureSelection?.projectId === project.id ? architectureSelection.index : 0;
+  const previousProject = projectIndex > 0 ? projects[projectIndex - 1] : undefined;
+  const nextProject = projectIndex >= 0 && projectIndex < projects.length - 1
+    ? projects[projectIndex + 1]
+    : undefined;
 
   useEffect(() => {
     if (!project) return;
@@ -25,6 +43,15 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose();
+        return;
+      }
+
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        const nextIndex = projectIndex + (event.key === 'ArrowRight' ? 1 : -1);
+        if (nextIndex >= 0 && nextIndex < projects.length) {
+          event.preventDefault();
+          onSelectProject(projects[nextIndex]);
+        }
         return;
       }
 
@@ -51,7 +78,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
       document.body.style.overflow = previousOverflow;
       if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus();
     };
-  }, [project, onClose]);
+  }, [project, onClose, onSelectProject, projectIndex, projects]);
 
   return (
     <AnimatePresence>
@@ -96,6 +123,31 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               <p className="mt-4 inline-flex max-w-full rounded-full border border-[#1558C9]/35 bg-[#1558C9]/[0.08] px-3 py-1.5 font-mono text-[10px] leading-relaxed text-[#B8C9E8]">
                 {project.status}
               </p>
+              <div className="mt-4 flex items-center gap-2">
+                <button
+                  type="button"
+                  disabled={!previousProject}
+                  onClick={() => previousProject && onSelectProject(previousProject)}
+                  aria-label="Previous project"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/10 px-2.5 font-mono text-[10px] text-[#F5F7FF] transition hover:border-[#1558C9]/60 disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                  Previous
+                </button>
+                <span className="font-mono text-[10px] text-[#9299AA]" aria-live="polite">
+                  {String(projectIndex + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+                </span>
+                <button
+                  type="button"
+                  disabled={!nextProject}
+                  onClick={() => nextProject && onSelectProject(nextProject)}
+                  aria-label="Next project"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/10 px-2.5 font-mono text-[10px] text-[#F5F7FF] transition hover:border-[#1558C9]/60 disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                  Next
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
             </header>
 
             <div className="mt-7 grid gap-5 md:grid-cols-2">
@@ -127,20 +179,32 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               <p className="mb-5 text-xs leading-relaxed text-[#9299AA]">{project.architectureNote}</p>
               <ol className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {project.architectureSteps.map((step, index) => (
-                  <li
-                    key={step}
-                    className="flex min-h-14 items-center gap-2 rounded-xl border border-white/[0.08] bg-[#030407]/75 px-3 py-2.5"
-                  >
-                    <span className="font-mono text-[9px] text-[#1558C9]">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <span className="text-xs leading-relaxed text-[#F5F7FF]">{step}</span>
+                  <li key={step} className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      aria-pressed={selectedArchitectureStep === index}
+                      aria-label={`Select architecture stage ${index + 1}: ${step}`}
+                      onClick={() => setArchitectureSelection({ projectId: project.id, index })}
+                      className={`flex min-h-14 flex-1 items-center gap-2 rounded-xl border px-3 py-2.5 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D4FF24] ${
+                        selectedArchitectureStep === index
+                          ? 'border-[#D4FF24]/45 bg-[#D4FF24]/[0.06]'
+                          : 'border-white/[0.08] bg-[#030407]/75 hover:border-[#1558C9]/50'
+                      }`}
+                    >
+                      <span className="font-mono text-[9px] text-[#1558C9]">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span className="text-xs leading-relaxed text-[#F5F7FF]">{step}</span>
+                    </button>
                     {index < project.architectureSteps.length - 1 && (
-                      <ChevronRight aria-hidden="true" className="ml-auto h-3 w-3 shrink-0 text-[#9299AA]" />
+                      <ChevronRight aria-hidden="true" className="h-3 w-3 shrink-0 text-[#9299AA]" />
                     )}
                   </li>
                 ))}
               </ol>
+              <p aria-live="polite" className="mt-3 font-mono text-[9px] uppercase tracking-wider text-[#7EA7F2]">
+                Selected stage: {project.architectureSteps[selectedArchitectureStep]}
+              </p>
               <p className="mt-4 text-[10px] text-[#9299AA]">
                 Architecture sketch based on the available repository or portfolio description; not a live system screenshot.
               </p>

@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ChevronRight } from 'lucide-react';
 import { SKILL_CATEGORIES } from '../data/portfolioData';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { SkillCard } from '../components/SkillCard';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -31,8 +32,52 @@ interface SelectedSkill {
   categoryId: string;
 }
 
+const WorkflowMotif: React.FC<{ categoryId: string }> = ({ categoryId }) => {
+  if (categoryId === 'ai') {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 240 44" className="mb-3 h-8 w-full text-[#1558C9]">
+        <path d="M22 22 75 10l45 24 48-22 50 12M75 10l8 24m37 0 48-22m0 0 8 22" fill="none" stroke="currentColor" strokeOpacity=".55" />
+        {[22, 75, 83, 120, 168, 176, 218].map((cx, index) => (
+          <circle key={`${cx}-${index}`} cx={cx} cy={index % 2 === 0 ? 22 : index === 1 ? 10 : 34} r="3" fill={index % 3 === 0 ? '#D4FF24' : 'currentColor'} />
+        ))}
+      </svg>
+    );
+  }
+
+  if (categoryId === 'database') {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 240 44" className="mb-3 h-8 w-full text-[#1558C9]">
+        <path d="M46 22h48m52 0h48M94 22l20-12m12 12 20 12" fill="none" stroke="currentColor" strokeOpacity=".6" />
+        <rect x="10" y="10" width="36" height="24" rx="5" fill="#030407" stroke="currentColor" />
+        <rect x="94" y="10" width="52" height="24" rx="5" fill="#030407" stroke="currentColor" />
+        <circle cx="194" cy="22" r="12" fill="#030407" stroke="#D4FF24" />
+        <circle cx="194" cy="22" r="3" fill="#D4FF24" />
+        <text x="28" y="25" textAnchor="middle" fill="#F5F7FF" fontSize="6">SQL</text>
+        <text x="120" y="25" textAnchor="middle" fill="#F5F7FF" fontSize="6">RELATIONS</text>
+      </svg>
+    );
+  }
+
+  if (categoryId === 'cybersecurity') {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 240 44" className="mb-3 h-8 w-full text-[#D4FF24]">
+        <path d="M12 22h216" fill="none" stroke="currentColor" strokeOpacity=".25" />
+        <path d="M18 22h56m14 0h56m14 0h56" fill="none" stroke="currentColor" strokeDasharray="3 5" strokeOpacity=".7" />
+        {[18, 82, 146, 210].map((cx, index) => (
+          <circle key={cx} cx={cx} cy="22" r={index === 0 || index === 3 ? 5 : 3.5} fill={index === 1 ? '#1558C9' : 'currentColor'} />
+        ))}
+        <path d="M104 6h32v10h-32z" fill="#030407" stroke="currentColor" />
+        <text x="120" y="13" textAnchor="middle" fill="#F5F7FF" fontSize="5">AUTHORIZED SCOPE</text>
+      </svg>
+    );
+  }
+
+  return null;
+};
+
 export const ExpertiseSection: React.FC = () => {
-  const sectionRef = React.useRef<HTMLElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
   const [activeCategory, setActiveCategory] = useState('all');
   const [selectedSkill, setSelectedSkill] = useState<SelectedSkill | null>(null);
   const reducedMotion = useReducedMotion();
@@ -48,24 +93,32 @@ export const ExpertiseSection: React.FC = () => {
 
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>('[data-skill-card]', sectionRef.current);
-      if (cards.length === 0) return;
+      if (cards.length > 0) {
+        gsap.fromTo(
+          cards,
+          { y: 36, opacity: 0.25 },
+          {
+            y: 0,
+            opacity: 1,
+            stagger: 0.07,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 82%',
+              end: 'top 25%',
+              scrub: 0.75,
+            },
+          }
+        );
+      }
 
-      gsap.fromTo(
-        cards,
-        { y: 36, opacity: 0.25 },
-        {
-          y: 0,
-          opacity: 1,
-          stagger: 0.07,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 82%',
-            end: 'top 25%',
-            scrub: 0.75,
-          },
-        }
-      );
+      if (gridRef.current) {
+        gsap.fromTo(
+          gridRef.current,
+          { y: 8, opacity: 0.65 },
+          { y: 0, opacity: 1, duration: 0.3, ease: 'power2.out', clearProps: 'transform' }
+        );
+      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -127,7 +180,7 @@ export const ExpertiseSection: React.FC = () => {
           ))}
         </div>
 
-        <div id="skill-categories" className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div id="skill-categories" ref={gridRef} className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {visibleCategories.map((category) => {
             const accent = ACCENTS[category.accent];
 
@@ -135,7 +188,7 @@ export const ExpertiseSection: React.FC = () => {
               <article
                 key={category.id}
                 data-skill-card
-                className={`glass-panel group relative overflow-hidden rounded-2xl border border-white/[0.07] p-5 transition duration-300 hover:-translate-y-1 hover:border-[#1558C9]/55 sm:p-6`}
+                className="glass-panel group relative rounded-2xl border border-white/[0.07] p-5 transition duration-300 hover:border-[#1558C9]/55 sm:p-6"
               >
                 <div className="mb-4 flex items-center justify-between">
                   <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9299AA]">
@@ -153,8 +206,9 @@ export const ExpertiseSection: React.FC = () => {
 
                 <div className={`mt-5 rounded-xl border ${accent.border} bg-[#030407]/60 p-3.5`}>
                   <p className={`mb-3 font-mono text-[9px] uppercase tracking-[0.18em] ${accent.label}`}>
-                    Workflow map
+                    Workflow visualization
                   </p>
+                  <WorkflowMotif categoryId={category.id} />
                   <ol className="flex flex-wrap items-center gap-y-2" aria-label={`${category.title} workflow`}>
                     {category.workflow.map((step, index) => (
                       <li key={step} className="flex items-center">
@@ -180,25 +234,20 @@ export const ExpertiseSection: React.FC = () => {
                       selectedSkill?.name === skill && selectedSkill.categoryId === category.id;
 
                     return (
-                      <button
+                      <SkillCard
                         key={skill}
-                        type="button"
-                        aria-pressed={isSelected}
-                        aria-label={`${skill}, ${category.title}: ${category.description}`}
-                        onClick={() =>
+                        skill={skill}
+                        index={index}
+                        categoryTitle={category.title}
+                        categoryDescription={category.description}
+                        selectedClass={accent.selected}
+                        hoverClass={accent.hover}
+                        indexClass={accent.initial}
+                        selected={isSelected}
+                        onSelect={() =>
                           setSelectedSkill(isSelected ? null : { name: skill, categoryId: category.id })
                         }
-                        className={`group/skill relative flex min-h-12 items-center gap-2.5 rounded-xl border px-3 py-2 text-left transition duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4FF24] ${
-                          isSelected
-                            ? accent.selected
-                            : `border-white/[0.08] bg-[#030407]/70 text-[#F5F7FF] ${accent.hover}`
-                        }`}
-                      >
-                        <span className={`font-mono text-[9px] ${accent.initial}`}>
-                          {String(index + 1).padStart(2, '0')}
-                        </span>
-                        <span className="text-xs leading-tight">{skill}</span>
-                      </button>
+                      />
                     );
                   })}
                 </div>

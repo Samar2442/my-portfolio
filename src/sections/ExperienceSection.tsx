@@ -91,7 +91,7 @@ export const ExperienceSection: React.FC = () => {
                     <dd className="mt-1 text-[#F5F7FF]">{item.mode}</dd>
                   </div>
                   <div>
-                    <dt className="font-mono uppercase tracking-wider text-[#9299AA]">Programme</dt>
+                    <dt className="font-mono uppercase tracking-wider text-[#9299AA]">Reference</dt>
                     <dd className="mt-1 text-[#F5F7FF]">{item.reference}</dd>
                   </div>
                 </dl>

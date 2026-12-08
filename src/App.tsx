@@ -8,6 +8,7 @@ import { HeroSection } from './sections/HeroSection';
 import { AboutSection } from './sections/AboutSection';
 import { ExpertiseSection } from './sections/ExpertiseSection';
 import { ExperienceSection } from './sections/ExperienceSection';
+import { EducationSection } from './sections/EducationSection';
 import { ProjectsSection } from './sections/ProjectsSection';
 import { PhilosophySection } from './sections/PhilosophySection';
 import { AchievementsSection } from './sections/AchievementsSection';
@@ -82,6 +83,7 @@ export function App() {
           <AboutSection onNavigate={handleNavigate} />
           <ExpertiseSection />
           <ExperienceSection />
+          <EducationSection />
           <ProjectsSection />
           <PhilosophySection />
           <AchievementsSection />

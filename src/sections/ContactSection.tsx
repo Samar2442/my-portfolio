@@ -69,7 +69,7 @@ export const ContactSection: React.FC = () => {
               <div className="mb-4 flex items-center gap-3">
                 <span className="h-px w-8 bg-[#D4FF24]" />
                 <span className="font-mono text-xs uppercase tracking-[0.22em] text-[#D4FF24]">
-                  07 // Let&apos;s Connect
+                  08 // Let&apos;s Connect
                 </span>
               </div>
 

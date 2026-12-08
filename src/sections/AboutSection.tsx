@@ -108,10 +108,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate }) => {
 
             <button
               type="button"
-              onClick={() => onNavigate?.('experience')}
+              onClick={() => onNavigate?.('education')}
               className="mt-8 inline-flex items-center gap-2 rounded-full border border-[#D4FF24]/35 bg-[#D4FF24]/[0.06] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#D4FF24] transition hover:border-[#D4FF24] hover:bg-[#D4FF24] hover:text-[#030407]"
             >
-              Explore my journey
+              Explore My Journey
               <ArrowDownRight className="h-4 w-4" />
             </button>
           </div>
