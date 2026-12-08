@@ -31,7 +31,7 @@
 }
 
 .hero-atmosphere {
-  z-index: -3;
+  z-index: 1;
   background:
     radial-gradient(ellipse at 50% 42%, rgba(21, 88, 201, 0.24), transparent 52%),
     radial-gradient(ellipse at 52% -8%, rgba(212, 255, 36, 0.24), transparent 34%),
@@ -63,7 +63,7 @@
 }
 
 .hero-grid {
-  z-index: -2;
+  z-index: 1;
   inset: 8% 0 0;
   opacity: 0.16;
   background-image:
@@ -74,7 +74,7 @@
 }
 
 .hero-pointer-light {
-  z-index: -1;
+  z-index: 1;
   opacity: 0.48;
   background: radial-gradient(
     440px circle at var(--pointer-x) var(--pointer-y),
@@ -85,7 +85,7 @@
 }
 
 .hero-scanline {
-  z-index: 3;
+  z-index: 2;
   inset: auto 0 34%;
   height: 1px;
   opacity: 0;
@@ -101,7 +101,7 @@
 }
 
 .hero-neural {
-  z-index: -1;
+  z-index: 1;
   width: min(100%, 1200px);
   height: auto;
   margin: auto;
@@ -124,7 +124,7 @@
 
 .hero-copy {
   position: absolute;
-  z-index: 9;
+  z-index: 5;
   top: clamp(92px, 16svh, 160px);
   left: clamp(20px, 5.5vw, 84px);
   width: min(44%, 520px);
@@ -187,7 +187,7 @@
 
 .hero-location {
   position: absolute;
-  z-index: 9;
+  z-index: 5;
   top: clamp(118px, 21svh, 210px);
   right: clamp(20px, 5.5vw, 84px);
   display: inline-flex;
@@ -208,10 +208,17 @@
   box-shadow: 0 0 12px rgba(212, 255, 36, 0.85);
 }
 
+/* Persistent Portrait Layer Root */
+.portrait-layer-root {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
 /* Constant Portrait + Cobalt Halo + Cinematic Entry + Subtle Blending */
 .portrait-halo {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   bottom: 8%;
   left: 50%;
   width: min(52vw, 680px);
@@ -225,26 +232,92 @@
 
 .portrait-entry-burst {
   position: absolute;
-  z-index: 1;
-  bottom: 14%;
+  z-index: 2;
+  bottom: 18%;
   left: 50%;
-  width: min(46vw, 580px);
+  width: min(50vw, 640px);
   aspect-ratio: 1;
   transform: translateX(-50%);
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(21, 88, 201, 0.45) 0%,
-    rgba(212, 255, 36, 0.1) 42%,
-    transparent 72%
+    rgba(212, 255, 36, 0.34) 0%,
+    rgba(21, 88, 201, 0.34) 44%,
+    transparent 74%
   );
-  filter: blur(28px);
+  filter: blur(36px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.portrait-lime-spark {
+  position: absolute;
+  z-index: 2;
+  top: 24%;
+  left: 50%;
+  width: 140px;
+  height: 140px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(245, 247, 255, 0.95) 0%,
+    rgba(212, 255, 36, 0.88) 24%,
+    rgba(212, 255, 36, 0.22) 55%,
+    transparent 78%
+  );
+  filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.portrait-lime-rays {
+  position: absolute;
+  z-index: 2;
+  top: 12%;
+  left: 50%;
+  width: min(56vw, 720px);
+  height: 70svh;
+  transform: translateX(-50%);
+  transform-origin: center top;
+  background: conic-gradient(
+    from 165deg at 50% 12%,
+    transparent 0deg,
+    rgba(212, 255, 36, 0.16) 12deg,
+    transparent 24deg,
+    rgba(21, 88, 201, 0.16) 36deg,
+    transparent 48deg
+  );
+  filter: blur(24px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.portrait-lens-flare {
+  position: absolute;
+  z-index: 2;
+  top: 24%;
+  left: 50%;
+  width: min(76vw, 980px);
+  height: 3px;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(21, 88, 201, 0.35) 22%,
+    rgba(212, 255, 36, 0.9) 50%,
+    rgba(21, 88, 201, 0.35) 78%,
+    transparent 100%
+  );
+  box-shadow: 0 0 28px rgba(212, 255, 36, 0.65);
+  filter: blur(1.5px);
+  opacity: 0;
   pointer-events: none;
 }
 
 .portrait-stage {
   position: absolute;
-  z-index: 5;
+  z-index: 4;
   bottom: -3%;
   left: 50%;
   display: flex;
@@ -265,8 +338,18 @@
   width: 100%;
   height: 100%;
   overflow: visible;
+  opacity: 1;
+  visibility: visible;
+  clip-path: none;
   transform-style: preserve-3d;
   will-change: transform, opacity;
+}
+
+.portrait-entry.is-settled {
+  opacity: 1 !important;
+  visibility: visible !important;
+  clip-path: none !important;
+  filter: none !important;
 }
 
 .hero-portrait {
@@ -281,41 +364,60 @@
   transform-origin: center bottom;
   user-select: none;
   -webkit-user-drag: none;
-  /* Bright, crisp face & upper-body with subtle cobalt-blue rim light */
-  filter: brightness(1.08) contrast(1.03) drop-shadow(0 0 34px rgba(21, 88, 201, 0.36));
-  mask-image: linear-gradient(to bottom, #000 78%, rgba(0, 0, 0, 0.84) 90%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 78%, rgba(0, 0, 0, 0.84) 90%, transparent 100%);
+  /* Natural skin tones; face & upper body 100% sharp, lower body fades to ~55-70% before bottom blend */
+  filter: brightness(1.03) contrast(1.03) drop-shadow(0 0 28px rgba(21, 88, 201, 0.28));
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 58%,
+    rgba(0, 0, 0, 0.92) 68%,
+    rgba(0, 0, 0, 0.65) 82%,
+    rgba(0, 0, 0, 0.3) 93%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 58%,
+    rgba(0, 0, 0, 0.92) 68%,
+    rgba(0, 0, 0, 0.65) 82%,
+    rgba(0, 0, 0, 0.3) 93%,
+    transparent 100%
+  );
 }
 
 .portrait-light-sweep {
   position: absolute;
   inset: 0;
-  width: 45%;
+  width: 100%;
+  height: 36%;
   background: linear-gradient(
-    105deg,
-    transparent 20%,
-    rgba(21, 88, 201, 0.22) 48%,
-    rgba(212, 255, 36, 0.14) 52%,
-    transparent 80%
+    180deg,
+    transparent 0%,
+    rgba(212, 255, 36, 0.24) 48%,
+    rgba(21, 88, 201, 0.2) 64%,
+    transparent 100%
   );
   mix-blend-mode: screen;
+  filter: blur(12px);
+  opacity: 0;
   pointer-events: none;
 }
 
 /* Soft bottom vignette concentrated at the lower body */
 .portrait-vignette {
   position: absolute;
-  z-index: 6;
-  inset: 76% 0 0;
+  z-index: 4;
+  inset: 70% 0 0;
   pointer-events: none;
   background:
     radial-gradient(
-      ellipse 52% 62% at 50% 98%,
-      rgba(3, 4, 7, 0.92) 0%,
-      rgba(3, 4, 7, 0.45) 52%,
+      ellipse 54% 66% at 50% 98%,
+      rgba(3, 4, 7, 0.95) 0%,
+      rgba(3, 4, 7, 0.56) 52%,
       transparent 86%
     ),
-    linear-gradient(to bottom, transparent 0%, rgba(3, 4, 7, 0.45) 68%, #030407 100%);
+    linear-gradient(to bottom, transparent 0%, rgba(3, 4, 7, 0.52) 64%, #030407 100%);
 }
 
 /* Sparse Floating Micro-Particles */
@@ -364,39 +466,39 @@
   }
 }
 
-/* Soft Cobalt + Acid Lime Gaussian blurred glow behind identity typography */
+/* Dedicated typography-safe lower backdrop so every letter is 100% readable */
 .identity-contrast-backdrop {
   position: absolute;
-  z-index: 7;
-  bottom: clamp(18px, 4.5svh, 46px);
-  left: 50%;
-  width: min(94vw, 1240px);
-  height: 150px;
-  transform: translateX(-50%);
+  z-index: 5;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(130px, 20svh, 190px);
   pointer-events: none;
   background:
-    radial-gradient(
-      ellipse 55% 65% at 50% 50%,
-      rgba(21, 88, 201, 0.28) 0%,
-      rgba(212, 255, 36, 0.08) 45%,
-      transparent 78%
+    linear-gradient(
+      to top,
+      rgba(3, 4, 7, 0.96) 0%,
+      rgba(3, 4, 7, 0.82) 52%,
+      transparent 100%
     ),
     radial-gradient(
-      ellipse 68% 70% at 50% 55%,
-      rgba(3, 4, 7, 0.85) 0%,
-      transparent 82%
+      ellipse 58% 70% at 50% 65%,
+      rgba(21, 88, 201, 0.22) 0%,
+      rgba(212, 255, 36, 0.06) 48%,
+      transparent 80%
     );
-  filter: blur(22px);
 }
 
-/* Lower-center positioned oversized identity typography (clearly visible BELOW portrait) */
+/* Dedicated typography-safe lower band: 100% visible, zero portrait obstruction */
 .identity-wordmark {
   position: absolute;
-  z-index: 8;
-  bottom: clamp(32px, 6.5svh, 68px);
+  z-index: 6;
+  bottom: clamp(46px, 7.5svh, 78px);
   left: 0;
   display: grid;
   width: 100%;
+  padding-inline: clamp(16px, 4vw, 64px);
   place-items: center;
   pointer-events: none;
 }
@@ -406,64 +508,54 @@
   inset: auto 0 0;
   display: flex;
   min-height: 1em;
+  max-width: 96vw;
+  margin-inline: auto;
   align-items: center;
   justify-content: center;
-  margin: 0;
   overflow: visible;
   color: #f5f7ff;
   font-family: var(--font-display);
-  font-size: clamp(3.4rem, 11.8vw, 10.5rem);
-  font-weight: 700;
-  letter-spacing: -0.075em;
-  line-height: 0.92;
+  font-size: clamp(3.2rem, 11.8vw, 10.2rem);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 0.93;
   white-space: nowrap;
-  text-shadow: 0 10px 40px rgba(3, 4, 7, 0.85);
   will-change: transform, opacity;
 }
 
-.identity-title--developer .identity-character {
-  background-image: linear-gradient(180deg, #f5f7ff 20%, #d4ff24 100%);
+.identity-title--developer .identity-character,
+.identity-title--ethical-hacker .identity-character,
+.identity-title--ai-engineer .identity-character {
+  background-image: linear-gradient(180deg, #f5f7ff 22%, #d4ff24 100%);
 }
 
-.identity-title--full-stack {
-  font-size: clamp(2rem, 6.8vw, 6.8rem);
+.identity-title--cyber-specialist .identity-character,
+.identity-title--pen-tester .identity-character,
+.identity-title--network-security .identity-character {
+  background-image: linear-gradient(180deg, #f5f7ff 24%, #4d8bff 68%, #1558c9 100%);
 }
 
-.identity-title--full-stack .identity-character {
-  background-image: linear-gradient(180deg, #f5f7ff 15%, #9ec2ff 70%, #1558c9 100%);
+.identity-title--cyber-specialist {
+  font-size: clamp(1.65rem, 5.6vw, 5.9rem);
+  letter-spacing: -0.05em;
 }
 
 .identity-title--ethical-hacker {
-  font-size: clamp(2.4rem, 8.6vw, 8.4rem);
-}
-
-.identity-title--ethical-hacker .identity-character {
-  background-image: linear-gradient(180deg, #f5f7ff 16%, #d4ff24 100%);
+  font-size: clamp(2.5rem, 8.8vw, 8.4rem);
 }
 
 .identity-title--pen-tester {
-  font-size: clamp(2rem, 7.1vw, 7.2rem);
+  font-size: clamp(2.1rem, 7.2vw, 7.2rem);
 }
 
-.identity-title--pen-tester .identity-character {
-  background-image: linear-gradient(180deg, #f5f7ff 14%, #8ab4ff 64%, #1558c9 100%);
-}
-
-.identity-title--cybersecurity {
-  font-size: clamp(1.65rem, 5.7vw, 5.9rem);
-  letter-spacing: -0.07em;
-}
-
-.identity-title--cybersecurity .identity-character {
-  background-image: linear-gradient(180deg, #f5f7ff 12%, #9cc2ff 58%, #1558c9 100%);
+.identity-title--network-security {
+  font-size: clamp(2.15rem, 7.6vw, 7.6rem);
+  letter-spacing: -0.055em;
 }
 
 .identity-title--ai-engineer {
-  font-size: clamp(2.8rem, 10vw, 9.4rem);
-}
-
-.identity-title--ai-engineer .identity-character {
-  background-image: linear-gradient(180deg, #f5f7ff 12%, #d4ff24 58%, #8bb5ff 100%);
+  font-size: clamp(2.9rem, 10.6vw, 9.4rem);
+  letter-spacing: -0.055em;
 }
 
 .identity-character {
@@ -481,7 +573,7 @@
 
 .hero-side-note {
   position: absolute;
-  z-index: 9;
+  z-index: 5;
   right: clamp(18px, 3.5vw, 48px);
   bottom: 24%;
   display: flex;
@@ -497,7 +589,7 @@
 
 .hero-scroll-cue {
   position: absolute;
-  z-index: 9;
+  z-index: 5;
   right: clamp(20px, 5vw, 72px);
   bottom: 28px;
   display: flex;
@@ -675,27 +767,27 @@
   }
 
   .identity-title {
-    font-size: 12.8vw;
+    font-size: 13.4vw;
   }
 
-  .identity-title--full-stack {
-    font-size: 7.4vw;
+  .identity-title--cyber-specialist {
+    font-size: 5.9vw;
   }
 
   .identity-title--ethical-hacker {
-    font-size: 9.2vw;
+    font-size: 9.6vw;
   }
 
   .identity-title--pen-tester {
-    font-size: 7.8vw;
+    font-size: 7.9vw;
   }
 
-  .identity-title--cybersecurity {
-    font-size: 6.1vw;
+  .identity-title--network-security {
+    font-size: 8.4vw;
   }
 
   .identity-title--ai-engineer {
-    font-size: 10.6vw;
+    font-size: 11.8vw;
   }
 
   .hero-scroll-cue {
@@ -717,5 +809,11 @@
   .about-intro__actions button {
     animation: none;
     transition: none;
+  }
+
+  .portrait-entry {
+    opacity: 1;
+    visibility: visible;
+    clip-path: none;
   }
 }

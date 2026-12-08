@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Download, Mail } from 'lucide-react';
-import portrait from '../assets/mypic.png';
+import { HeroPortrait } from '../components/HeroPortrait';
 import { MagneticButton } from '../components/MagneticButton';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { downloadResumeDocument } from '../utils/resumeDownload';
@@ -13,10 +13,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 const IDENTITIES = [
   { id: 'developer', title: 'DEVELOPER' },
-  { id: 'full-stack', title: 'FULL STACK DEVELOPER' },
+  { id: 'cyber-specialist', title: 'CYBERSECURITY SPECIALIST' },
   { id: 'ethical-hacker', title: 'ETHICAL HACKER' },
   { id: 'pen-tester', title: 'PENETRATION TESTER' },
-  { id: 'cybersecurity', title: 'CYBERSECURITY SPECIALIST' },
+  { id: 'network-security', title: 'NETWORK SECURITY' },
   { id: 'ai-engineer', title: 'AI ENGINEER' },
 ];
 
@@ -33,9 +33,6 @@ interface HeroSectionProps {
 export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
   const pinRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
-  const portraitEntryRef = useRef<HTMLDivElement>(null);
-  const lightSweepRef = useRef<HTMLDivElement>(null);
-  const entryBurstRef = useRef<HTMLDivElement>(null);
   const activeStageRef = useRef(0);
   const [activeStage, setActiveStage] = useState(0);
   const [sequenceIndex, setSequenceIndex] = useState(0);
@@ -60,86 +57,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
         Array.from(title.querySelectorAll<HTMLElement>('.identity-character'))
       );
 
-      gsap.set(titles, { autoAlpha: 0, filter: 'blur(0px)' });
-      gsap.set(titles[0], { autoAlpha: 1, filter: 'blur(0px)' });
-      gsap.set(characters.flat(), { yPercent: 0, autoAlpha: 1, filter: 'blur(0px)' });
-
-      // Cinematic 3-phase portrait entrance (runs once on page load, independent of ScrollTrigger)
-      const isMobile = window.matchMedia('(max-width: 640px)').matches;
-      const entryDuration = isMobile ? 1.05 : 1.55;
-
-      if (portraitEntryRef.current) {
-        const entryTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-
-        entryTl
-          .fromTo(
-            portraitEntryRef.current,
-            {
-              yPercent: isMobile ? 12 : 18,
-              scale: 0.82,
-              rotateX: isMobile ? 0 : 7,
-              rotateY: isMobile ? 0 : -4,
-              clipPath: 'inset(100% 0% 0% 0%)',
-              filter: 'blur(12px) brightness(0.75)',
-              autoAlpha: 0,
-            },
-            {
-              yPercent: 0,
-              scale: 1,
-              rotateX: 0,
-              rotateY: 0,
-              clipPath: 'inset(0% 0% 0% 0%)',
-              filter: 'blur(0px) brightness(1)',
-              autoAlpha: 1,
-              duration: entryDuration,
-              clearProps: 'filter,clipPath',
-            },
-            0
-          );
-
-        if (entryBurstRef.current) {
-          entryTl.fromTo(
-            entryBurstRef.current,
-            { scale: 0.55, autoAlpha: 0 },
-            { scale: 1.15, autoAlpha: 0.85, duration: entryDuration * 0.55, ease: 'power2.out' },
-            0.05
-          ).to(
-            entryBurstRef.current,
-            { scale: 1, autoAlpha: 0.35, duration: entryDuration * 0.55, ease: 'power2.inOut' },
-            entryDuration * 0.55
-          );
-        }
-
-        if (lightSweepRef.current) {
-          entryTl.fromTo(
-            lightSweepRef.current,
-            { xPercent: -120, autoAlpha: 0 },
-            { xPercent: 130, autoAlpha: 0.75, duration: entryDuration * 0.7, ease: 'power2.inOut' },
-            0.25
-          ).to(
-            lightSweepRef.current,
-            { autoAlpha: 0, duration: 0.3 },
-            entryDuration * 0.85
-          );
-        }
-      }
+      // Independent scroll-driven timeline for the 6 taglines only
+      gsap.set(titles, { autoAlpha: 0 });
+      gsap.set(titles[0], { autoAlpha: 1 });
+      gsap.set(characters.flat(), { yPercent: 0, autoAlpha: 1 });
 
       gsap.fromTo(
         characters[0],
-        {
-          yPercent: 45,
-          autoAlpha: 0,
-          filter: 'blur(8px)',
-        },
+        { yPercent: 45, autoAlpha: 0 },
         {
           yPercent: 0,
           autoAlpha: 1,
-          filter: 'blur(0px)',
-          duration: 0.75,
+          duration: 0.7,
           delay: 0.15,
-          stagger: 0.028,
+          stagger: 0.025,
           ease: 'power3.out',
-          clearProps: 'filter',
         }
       );
 
@@ -172,38 +104,38 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
         const nextCharacters = characters[index];
         const transitionStart = index - 1 + 0.52;
 
-        timeline.set(nextTitle, { autoAlpha: 1, x: '1vw', filter: 'blur(0px)' }, transitionStart);
-        timeline.fromTo(
-          nextCharacters,
-          { yPercent: 40, autoAlpha: 0, filter: 'blur(10px)' },
-          {
-            yPercent: 0,
-            autoAlpha: 1,
-            filter: 'blur(0px)',
-            duration: 0.44,
-            stagger: 0.014,
-            ease: 'power2.out',
-          },
-          transitionStart
-        );
         timeline.to(
           previousCharacters,
           {
             yPercent: -35,
             autoAlpha: 0,
-            filter: 'blur(10px)',
-            duration: 0.36,
-            stagger: { each: 0.012, from: 'end' },
+            duration: 0.3,
+            stagger: { each: 0.008, from: 'end' },
             ease: 'power2.in',
           },
           transitionStart
         );
         timeline.to(
           previousTitle,
-          { autoAlpha: 0, x: '-1vw', duration: 0.36, ease: 'power2.in' },
+          { autoAlpha: 0, x: '-1vw', duration: 0.3, ease: 'power2.in' },
           transitionStart
         );
-        timeline.to(nextTitle, { x: 0, duration: 0.44, ease: 'power2.out' }, transitionStart);
+
+        const enterStart = transitionStart + 0.34;
+        timeline.set(nextTitle, { autoAlpha: 1, x: '1vw' }, enterStart);
+        timeline.fromTo(
+          nextCharacters,
+          { yPercent: 40, autoAlpha: 0 },
+          {
+            yPercent: 0,
+            autoAlpha: 1,
+            duration: 0.38,
+            stagger: 0.012,
+            ease: 'power2.out',
+          },
+          enterStart
+        );
+        timeline.to(nextTitle, { x: 0, duration: 0.38, ease: 'power2.out' }, enterStart);
       }
 
       timeline.to({}, { duration: 0.6 });
@@ -230,6 +162,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
           data-stage={activeStage}
           onPointerMove={handlePointerMove}
         >
+          {/* Z-INDEX 1: Background & atmospheric effects */}
           <div aria-hidden="true" className="hero-atmosphere" />
           <div aria-hidden="true" className="hero-grid" />
           <div aria-hidden="true" className="hero-pointer-light" />
@@ -248,51 +181,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
               return <circle key={x} cx={x} cy={y} r={index % 3 === 0 ? 4 : 2.5} />;
             })}
           </svg>
-
-          {/* Left Editorial Intro & Tagline */}
-          <div className="hero-copy">
-            <p className="hero-eyebrow">HI, I&apos;M SAMARESH.</p>
-            <h1>
-              <span>
-                Engineering <em className="hero-highlight">Beyond</em>
-              </span>
-              <span>The Expected.</span>
-            </h1>
-            <p className="hero-description">
-              From intelligent applications to offensive security — I turn complex technical challenges into purposeful digital systems.
-            </p>
-
-            {/* Animated text sequence */}
-            <div className="hero-sequence" aria-live="polite">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={SEQUENCE_LINES[sequenceIndex]}
-                  initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="hero-sequence-line"
-                >
-                  {SEQUENCE_LINES[sequenceIndex]}
-                </motion.span>
-              </AnimatePresence>
-            </div>
-          </div>
-
-          {/* Right Location with Glowing Acid Lime Indicator */}
-          <p className="hero-location">
-            <span className="hero-location-dot" aria-hidden="true" />
-            <span>BASED IN WEST BENGAL, INDIA.</span>
-          </p>
-
-          {/* Sparse subtle floating particles */}
           <div aria-hidden="true" className="hero-particles">
             {Array.from({ length: 14 }).map((_, i) => (
               <span key={i} className={`hero-particle hero-particle--${(i % 4) + 1}`} />
             ))}
           </div>
 
-          {/* Background Contrast + Oversized 6-Identity Wordmark (BEHIND Portrait) */}
+          {/* Z-INDEX 2 & 3: Ambient contrast glow & 6 Animated Identity Taglines (BEHIND portrait) */}
           <div aria-hidden="true" className="identity-contrast-backdrop" />
           <div className="identity-wordmark" aria-hidden="true">
             {IDENTITIES.map(({ id, title }) => (
@@ -309,22 +204,42 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
             ))}
           </div>
 
-          {/* Constant Central Portrait IN FOREGROUND + Cobalt Halo + Cinematic Entry */}
-          <div className="portrait-halo" aria-hidden="true" />
-          <div ref={entryBurstRef} className="portrait-entry-burst" aria-hidden="true" />
-          <div className="portrait-stage">
-            <div ref={portraitEntryRef} className="portrait-entry">
-              <img
-                className="hero-portrait"
-                src={portrait}
-                alt="Samaresh Debnath"
-                fetchPriority="high"
-                draggable="false"
-              />
-              <div ref={lightSweepRef} aria-hidden="true" className="portrait-light-sweep" />
+          {/* Z-INDEX 4: ONE PERMANENT HeroPortrait INSTANCE */}
+          <HeroPortrait />
+
+          {/* Z-INDEX 5: Foreground Editorial Copy, Location & Scroll Cue */}
+          <div className="hero-copy">
+            <p className="hero-eyebrow">HI, I&apos;M SAMARESH.</p>
+            <h1>
+              <span>
+                Engineering <em className="hero-highlight">Beyond</em>
+              </span>
+              <span>The Expected.</span>
+            </h1>
+            <p className="hero-description">
+              From intelligent applications to offensive security — I turn complex technical challenges into purposeful digital systems.
+            </p>
+
+            <div className="hero-sequence" aria-live="polite">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={SEQUENCE_LINES[sequenceIndex]}
+                  initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="hero-sequence-line"
+                >
+                  {SEQUENCE_LINES[sequenceIndex]}
+                </motion.span>
+              </AnimatePresence>
             </div>
           </div>
-          <div aria-hidden="true" className="portrait-vignette" />
+
+          <p className="hero-location">
+            <span className="hero-location-dot" aria-hidden="true" />
+            <span>BASED IN WEST BENGAL, INDIA.</span>
+          </p>
 
           <div className="hero-side-note" aria-hidden="true">
             <span>FULL STACK DEVELOPMENT</span>
@@ -346,7 +261,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
         </section>
       </div>
 
-      {/* Next Section — White Introduction Bar (revealed only AFTER the 6 pinned identities complete) */}
+      {/* Next Section — White Introduction Bar (appears AFTER the 6 pinned identities complete) */}
       <section className="about-intro" id="about">
         <div className="about-intro__inner">
           <p className="about-intro__copy">
