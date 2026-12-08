@@ -1,5 +1,7 @@
 .landing-card {
+  width: 100%;
   overflow: hidden;
+  background: #030407;
 }
 
 .identity-hero {
@@ -9,7 +11,8 @@
   isolation: isolate;
   display: grid;
   width: 100%;
-  height: clamp(360px, 61svh, 720px);
+  height: 100svh;
+  min-height: 620px;
   overflow: hidden;
   place-items: center;
   background: #030407;
@@ -30,67 +33,69 @@
 .hero-atmosphere {
   z-index: -3;
   background:
-    radial-gradient(ellipse at 52% -5%, rgba(212, 255, 36, 0.52), transparent 30%),
-    radial-gradient(ellipse at 50% 82%, rgba(21, 88, 201, 0.28), transparent 44%),
-    radial-gradient(ellipse at 50% 10%, rgba(21, 88, 201, 0.12), transparent 56%);
+    radial-gradient(ellipse at 50% 42%, rgba(21, 88, 201, 0.24), transparent 52%),
+    radial-gradient(ellipse at 52% -8%, rgba(212, 255, 36, 0.24), transparent 34%),
+    radial-gradient(ellipse at 50% 85%, rgba(21, 88, 201, 0.22), transparent 48%);
   transition: background 900ms ease;
 }
 
 .identity-hero[data-stage='1'] .hero-atmosphere {
   background:
-    radial-gradient(ellipse at 50% 68%, rgba(21, 88, 201, 0.38), transparent 36%),
-    radial-gradient(ellipse at 73% 80%, rgba(21, 88, 201, 0.15), transparent 36%),
-    radial-gradient(ellipse at 50% -18%, rgba(21, 88, 201, 0.13), transparent 46%);
+    radial-gradient(ellipse at 50% 45%, rgba(21, 88, 201, 0.34), transparent 50%),
+    radial-gradient(ellipse at 74% 80%, rgba(21, 88, 201, 0.16), transparent 40%),
+    radial-gradient(ellipse at 50% -18%, rgba(21, 88, 201, 0.15), transparent 46%);
 }
 
 .identity-hero[data-stage='2'] .hero-atmosphere,
 .identity-hero[data-stage='4'] .hero-atmosphere {
   background:
-    radial-gradient(ellipse at 50% 68%, rgba(212, 255, 36, 0.13), transparent 34%),
-    radial-gradient(ellipse at 50% 98%, rgba(21, 88, 201, 0.18), transparent 42%),
-    radial-gradient(ellipse at 50% -18%, rgba(21, 88, 201, 0.13), transparent 46%);
+    radial-gradient(ellipse at 50% 50%, rgba(212, 255, 36, 0.14), transparent 42%),
+    radial-gradient(ellipse at 50% 88%, rgba(21, 88, 201, 0.24), transparent 48%),
+    radial-gradient(ellipse at 50% -18%, rgba(21, 88, 201, 0.14), transparent 46%);
 }
 
-.identity-hero[data-stage='3'] .hero-atmosphere {
+.identity-hero[data-stage='3'] .hero-atmosphere,
+.identity-hero[data-stage='5'] .hero-atmosphere {
   background:
-    radial-gradient(ellipse at 50% 68%, rgba(21, 88, 201, 0.37), transparent 35%),
-    radial-gradient(ellipse at 50% 98%, rgba(21, 88, 201, 0.23), transparent 42%),
-    radial-gradient(ellipse at 50% -18%, rgba(21, 88, 201, 0.13), transparent 46%);
+    radial-gradient(ellipse at 50% 48%, rgba(21, 88, 201, 0.36), transparent 48%),
+    radial-gradient(ellipse at 50% 94%, rgba(212, 255, 36, 0.12), transparent 44%),
+    radial-gradient(ellipse at 50% -18%, rgba(21, 88, 201, 0.15), transparent 46%);
 }
 
 .hero-grid {
   z-index: -2;
-  inset: 9% 0 0;
+  inset: 8% 0 0;
   opacity: 0.16;
   background-image:
-    linear-gradient(rgba(245, 247, 255, 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(245, 247, 255, 0.1) 1px, transparent 1px);
+    linear-gradient(rgba(245, 247, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 247, 255, 0.08) 1px, transparent 1px);
   background-size: 88px 88px;
   mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 76%, transparent);
 }
 
 .hero-pointer-light {
   z-index: -1;
-  opacity: 0.42;
+  opacity: 0.48;
   background: radial-gradient(
-    420px circle at var(--pointer-x) var(--pointer-y),
-    rgba(21, 88, 201, 0.15),
+    440px circle at var(--pointer-x) var(--pointer-y),
+    rgba(21, 88, 201, 0.18),
     transparent 70%
   );
   transition: opacity 450ms ease;
 }
 
 .hero-scanline {
-  z-index: 1;
-  inset: auto 0 33%;
+  z-index: 3;
+  inset: auto 0 34%;
   height: 1px;
   opacity: 0;
-  background: linear-gradient(90deg, transparent, rgba(212, 255, 36, 0.42), transparent);
-  box-shadow: 0 0 24px rgba(212, 255, 36, 0.2);
+  background: linear-gradient(90deg, transparent, rgba(212, 255, 36, 0.45), transparent);
+  box-shadow: 0 0 24px rgba(212, 255, 36, 0.22);
   transition: opacity 500ms ease;
 }
 
-.identity-hero[data-stage='2'] .hero-scanline {
+.identity-hero[data-stage='2'] .hero-scanline,
+.identity-hero[data-stage='3'] .hero-scanline {
   opacity: 0.85;
   animation: scanline-drift 4.5s ease-in-out infinite alternate;
 }
@@ -113,91 +118,292 @@
   filter: drop-shadow(0 0 7px rgba(212, 255, 36, 0.6));
 }
 
-.identity-hero[data-stage='4'] .hero-neural {
-  opacity: 0.52;
+.identity-hero[data-stage='5'] .hero-neural {
+  opacity: 0.56;
 }
 
 .hero-copy {
   position: absolute;
-  z-index: 5;
-  top: 24%;
-  left: 6.3%;
-  width: min(48%, 580px);
+  z-index: 9;
+  top: clamp(92px, 16svh, 160px);
+  left: clamp(20px, 5.5vw, 84px);
+  width: min(44%, 520px);
 }
 
 .hero-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   margin: 0;
-  color: #f5f7ff;
+  color: #d4ff24;
   font-family: var(--font-mono);
-  font-size: clamp(12px, 1.2vw, 15px);
-  letter-spacing: 0.01em;
-  line-height: 1.6;
-}
-
-.hero-wave {
-  display: inline-block;
-  margin-inline: 1px;
-  font-family: var(--font-sans);
+  font-size: clamp(11px, 0.95vw, 13px);
+  font-weight: 500;
+  letter-spacing: 0.22em;
 }
 
 .hero-copy h1 {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  margin: 15px 0 9px;
+  margin: 14px 0 12px;
   color: #f5f7ff;
-  font-family: var(--font-sans);
-  font-size: clamp(1.4rem, 3.8vw, 3.4rem);
-  font-weight: 500;
-  letter-spacing: -0.045em;
-  line-height: 1.17;
-  text-shadow: 0 2px 20px rgba(3, 4, 7, 0.62);
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.7vw, 3.55rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  text-shadow: 0 4px 28px rgba(3, 4, 7, 0.75);
+}
+
+.hero-highlight {
+  font-family: var(--font-serif-display);
+  font-size: 1.12em;
+  font-style: italic;
+  font-weight: 400;
+  color: #d4ff24;
 }
 
 .hero-description {
   max-width: 430px;
   margin: 0;
-  color: rgba(245, 247, 255, 0.72);
-  font-size: clamp(11px, 1.05vw, 14px);
+  color: #9299aa;
+  font-family: var(--font-sans);
+  font-size: clamp(12px, 1.02vw, 14.5px);
   line-height: 1.65;
+}
+
+.hero-sequence {
+  margin-top: 16px;
+  min-height: 20px;
+  overflow: hidden;
+}
+
+.hero-sequence-line {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: #f5f7ff;
+  opacity: 0.85;
 }
 
 .hero-location {
   position: absolute;
-  z-index: 5;
-  top: 52%;
-  right: 16%;
-  display: flex;
+  z-index: 9;
+  top: clamp(118px, 21svh, 210px);
+  right: clamp(20px, 5.5vw, 84px);
+  display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   margin: 0;
   color: #f5f7ff;
-  font-size: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
 }
 
-.hero-location span {
-  width: 19px;
-  height: 1px;
-  background: #f5f7ff;
+.hero-location-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #d4ff24;
+  box-shadow: 0 0 12px rgba(212, 255, 36, 0.85);
 }
 
-.identity-wordmark {
+/* Constant Portrait + Cobalt Halo + Cinematic Entry + Subtle Blending */
+.portrait-halo {
+  position: absolute;
+  z-index: 1;
+  bottom: 8%;
+  left: 50%;
+  width: min(52vw, 680px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(21, 88, 201, 0.38), transparent 68%);
+  filter: blur(38px);
+  pointer-events: none;
+}
+
+.portrait-entry-burst {
+  position: absolute;
+  z-index: 1;
+  bottom: 14%;
+  left: 50%;
+  width: min(46vw, 580px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(21, 88, 201, 0.45) 0%,
+    rgba(212, 255, 36, 0.1) 42%,
+    transparent 72%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+.portrait-stage {
+  position: absolute;
+  z-index: 5;
+  bottom: -3%;
+  left: 50%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: min(82vw, 1360px);
+  height: 105svh;
+  transform: translateX(-50%);
+  perspective: 1200px;
+  pointer-events: none;
+}
+
+.portrait-entry {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.hero-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: scale(1.28);
+  transform-origin: center bottom;
+  user-select: none;
+  -webkit-user-drag: none;
+  /* Bright, crisp face & upper-body with subtle cobalt-blue rim light */
+  filter: brightness(1.08) contrast(1.03) drop-shadow(0 0 34px rgba(21, 88, 201, 0.36));
+  mask-image: linear-gradient(to bottom, #000 78%, rgba(0, 0, 0, 0.84) 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, rgba(0, 0, 0, 0.84) 90%, transparent 100%);
+}
+
+.portrait-light-sweep {
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(21, 88, 201, 0.22) 48%,
+    rgba(212, 255, 36, 0.14) 52%,
+    transparent 80%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Soft bottom vignette concentrated at the lower body */
+.portrait-vignette {
   position: absolute;
   z-index: 6;
-  top: 68%;
+  inset: 76% 0 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 52% 62% at 50% 98%,
+      rgba(3, 4, 7, 0.92) 0%,
+      rgba(3, 4, 7, 0.45) 52%,
+      transparent 86%
+    ),
+    linear-gradient(to bottom, transparent 0%, rgba(3, 4, 7, 0.45) 68%, #030407 100%);
+}
+
+/* Sparse Floating Micro-Particles */
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(21, 88, 201, 0.65);
+  box-shadow: 0 0 8px rgba(21, 88, 201, 0.6);
+  animation: particle-float 9s ease-in-out infinite;
+}
+
+.hero-particle--1 { top: 24%; left: 18%; animation-delay: 0s; }
+.hero-particle--2 { top: 42%; left: 78%; background: rgba(212, 255, 36, 0.55); box-shadow: 0 0 8px rgba(212, 255, 36, 0.5); animation-delay: -2.2s; }
+.hero-particle--3 { top: 68%; left: 26%; animation-delay: -4.5s; }
+.hero-particle--4 { top: 32%; left: 64%; animation-delay: -6.1s; }
+
+.hero-particle:nth-child(5) { top: 54%; left: 84%; animation-delay: -1.4s; }
+.hero-particle:nth-child(6) { top: 18%; left: 52%; animation-delay: -3.6s; }
+.hero-particle:nth-child(7) { top: 74%; left: 72%; animation-delay: -5.2s; }
+.hero-particle:nth-child(8) { top: 38%; left: 32%; background: rgba(212, 255, 36, 0.45); animation-delay: -7.1s; }
+.hero-particle:nth-child(9) { top: 61%; left: 14%; animation-delay: -2.9s; }
+.hero-particle:nth-child(10) { top: 22%; left: 86%; animation-delay: -4.8s; }
+.hero-particle:nth-child(11) { top: 48%; left: 42%; animation-delay: -1.1s; }
+.hero-particle:nth-child(12) { top: 76%; left: 46%; animation-delay: -6.7s; }
+.hero-particle:nth-child(13) { top: 28%; left: 44%; animation-delay: -3.2s; }
+.hero-particle:nth-child(14) { top: 58%; left: 60%; animation-delay: -5.9s; }
+
+@keyframes particle-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(6px, -14px, 0);
+    opacity: 0.85;
+  }
+}
+
+/* Soft Cobalt + Acid Lime Gaussian blurred glow behind identity typography */
+.identity-contrast-backdrop {
+  position: absolute;
+  z-index: 7;
+  bottom: clamp(18px, 4.5svh, 46px);
+  left: 50%;
+  width: min(94vw, 1240px);
+  height: 150px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 55% 65% at 50% 50%,
+      rgba(21, 88, 201, 0.28) 0%,
+      rgba(212, 255, 36, 0.08) 45%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 68% 70% at 50% 55%,
+      rgba(3, 4, 7, 0.85) 0%,
+      transparent 82%
+    );
+  filter: blur(22px);
+}
+
+/* Lower-center positioned oversized identity typography (clearly visible BELOW portrait) */
+.identity-wordmark {
+  position: absolute;
+  z-index: 8;
+  bottom: clamp(32px, 6.5svh, 68px);
   left: 0;
   display: grid;
   width: 100%;
-  transform: translateY(-50%);
   place-items: center;
+  pointer-events: none;
 }
 
 .identity-title {
   position: absolute;
-  inset: 0 0 auto;
+  inset: auto 0 0;
   display: flex;
   min-height: 1em;
   align-items: center;
@@ -206,59 +412,58 @@
   overflow: visible;
   color: #f5f7ff;
   font-family: var(--font-display);
-  font-size: clamp(3.4rem, 12.5vw, 11rem);
+  font-size: clamp(3.4rem, 11.8vw, 10.5rem);
   font-weight: 700;
-  letter-spacing: -0.09em;
-  line-height: 0.9;
+  letter-spacing: -0.075em;
+  line-height: 0.92;
   white-space: nowrap;
+  text-shadow: 0 10px 40px rgba(3, 4, 7, 0.85);
   will-change: transform, opacity;
 }
 
-.identity-title--developer {
-  color: #f5f7ff;
-}
-
 .identity-title--developer .identity-character {
-  background-image: linear-gradient(180deg, #f5f7ff 18%, #d4ff24 100%);
+  background-image: linear-gradient(180deg, #f5f7ff 20%, #d4ff24 100%);
 }
 
 .identity-title--full-stack {
-  font-size: clamp(2rem, 7.3vw, 8rem);
+  font-size: clamp(2rem, 6.8vw, 6.8rem);
 }
 
 .identity-title--full-stack .identity-character {
-  background-image: linear-gradient(180deg, #f5f7ff 12%, #d6e5ff 72%, #1558c9 100%);
-}
-
-.identity-title--ethical-hacker,
-.identity-title--cybersecurity {
-  font-size: clamp(2.2rem, 9.2vw, 9rem);
-  letter-spacing: -0.085em;
+  background-image: linear-gradient(180deg, #f5f7ff 15%, #9ec2ff 70%, #1558c9 100%);
 }
 
 .identity-title--ethical-hacker {
-  color: #f5f7ff;
+  font-size: clamp(2.4rem, 8.6vw, 8.4rem);
 }
 
 .identity-title--ethical-hacker .identity-character {
-  background-image: linear-gradient(180deg, #f5f7ff 12%, #d4ff24 100%);
+  background-image: linear-gradient(180deg, #f5f7ff 16%, #d4ff24 100%);
+}
+
+.identity-title--pen-tester {
+  font-size: clamp(2rem, 7.1vw, 7.2rem);
+}
+
+.identity-title--pen-tester .identity-character {
+  background-image: linear-gradient(180deg, #f5f7ff 14%, #8ab4ff 64%, #1558c9 100%);
 }
 
 .identity-title--cybersecurity {
-  font-weight: 600;
-  letter-spacing: -0.09em;
+  font-size: clamp(1.65rem, 5.7vw, 5.9rem);
+  letter-spacing: -0.07em;
 }
 
 .identity-title--cybersecurity .identity-character {
-  background-image: linear-gradient(180deg, #f5f7ff 12%, #8bb5ff 56%, #1558c9 100%);
+  background-image: linear-gradient(180deg, #f5f7ff 12%, #9cc2ff 58%, #1558c9 100%);
 }
 
 .identity-title--ai-engineer {
-  font-size: clamp(3rem, 10.7vw, 9.8rem);
+  font-size: clamp(2.8rem, 10vw, 9.4rem);
 }
 
 .identity-title--ai-engineer .identity-character {
-  background-image: linear-gradient(180deg, #f5f7ff 10%, #d4ff24 55%, #8bb5ff 100%);
+  background-image: linear-gradient(180deg, #f5f7ff 12%, #d4ff24 58%, #8bb5ff 100%);
 }
 
 .identity-character {
@@ -271,62 +476,20 @@
 }
 
 .identity-character.is-space {
-  width: 0.28em;
-}
-
-.portrait-halo {
-  position: absolute;
-  z-index: 1;
-  bottom: 7%;
-  left: 50%;
-  width: min(38vw, 500px);
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(21, 88, 201, 0.3), transparent 68%);
-  filter: blur(26px);
-  pointer-events: none;
-}
-
-.hero-portrait {
-  position: absolute;
-  z-index: 2;
-  bottom: 0;
-  left: 50%;
-  width: min(calc(clamp(360px, 61svh, 720px) * 1.9), 1500px);
-  height: auto;
-  max-width: none;
-  object-fit: contain;
-  object-position: center bottom;
-  transform: translateX(-50%);
-  user-select: none;
-  -webkit-user-drag: none;
-}
-
-.portrait-type-shade {
-  position: absolute;
-  z-index: 3;
-  inset: 44% 0 0;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 48% 72% at 50% 42%,
-    rgba(3, 4, 7, 0.4) 0%,
-    rgba(3, 4, 7, 0.2) 52%,
-    transparent 100%
-  );
+  width: 0.26em;
 }
 
 .hero-side-note {
   position: absolute;
-  z-index: 5;
-  right: 4%;
-  bottom: 28%;
+  z-index: 9;
+  right: clamp(18px, 3.5vw, 48px);
+  bottom: 24%;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  color: rgba(146, 153, 170, 0.58);
+  gap: 10px;
+  color: rgba(146, 153, 170, 0.65);
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 9px;
   letter-spacing: 0.18em;
   text-align: right;
   writing-mode: vertical-rl;
@@ -334,19 +497,19 @@
 
 .hero-scroll-cue {
   position: absolute;
-  z-index: 7;
-  right: 5%;
-  bottom: 20px;
+  z-index: 9;
+  right: clamp(20px, 5vw, 72px);
+  bottom: 28px;
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 12px;
   color: #f5f7ff;
   font-family: var(--font-mono);
 }
 
 .hero-scroll-count {
   color: #d4ff24;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.12em;
 }
 
@@ -356,63 +519,68 @@
 
 .hero-scroll-label {
   color: #9299aa;
-  font-size: 9px;
-  letter-spacing: 0.15em;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
 }
 
+/* White Introduction Section — appears ONLY after pinned hero finishes */
 .about-intro {
   position: relative;
   z-index: 2;
   overflow: hidden;
-  padding: clamp(18px, 3vw, 24px) 7vw clamp(14px, 2vw, 18px);
+  padding: clamp(56px, 8vw, 92px) 7vw;
   background: #f5f7ff;
   color: #030407;
   border-radius: 0;
 }
 
 .about-intro__inner {
-  width: min(100%, 1320px);
+  width: min(100%, 1040px);
   margin: 0 auto;
   text-align: center;
 }
 
 .about-intro__copy {
   margin: 0;
-  color: #282d38;
-  font-size: clamp(12px, 1.2vw, 15px);
-  line-height: 1.55;
-  text-decoration-color: rgba(40, 45, 56, 0.55);
-  text-underline-offset: 3px;
+  color: #1f2430;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.85vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
 }
 
 .about-intro__copy span {
   text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-color: #1558c9;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
 }
 
 .about-intro__actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
-  margin-top: 12px;
+  gap: 12px;
+  margin-top: 28px;
 }
 
 .about-intro__actions button {
   display: inline-flex;
-  min-height: 32px;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
   gap: 9px;
-  padding: 0 12px;
-  border: 1px solid rgba(3, 4, 7, 0.15);
+  padding: 0 20px;
+  border: 1px solid rgba(3, 4, 7, 0.18);
   border-radius: 999px;
   background: transparent;
   color: #030407;
   cursor: pointer;
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.035em;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   transition:
     background 180ms ease,
     border-color 180ms ease,
@@ -424,18 +592,17 @@
   border-color: #d4ff24;
   background: #d4ff24;
   color: #030407;
+  font-weight: 600;
 }
 
 .about-intro__actions button:first-child:hover {
-  border-color: #d4ff24;
-  background: #d4ff24;
-  box-shadow: 0 8px 26px rgba(212, 255, 36, 0.25);
+  box-shadow: 0 10px 28px rgba(212, 255, 36, 0.35);
 }
 
 .about-intro__actions button:not(:first-child):hover {
   border-color: #1558c9;
   color: #1558c9;
-  box-shadow: 0 6px 20px rgba(21, 88, 201, 0.1);
+  box-shadow: 0 6px 20px rgba(21, 88, 201, 0.12);
 }
 
 @keyframes scanline-drift {
@@ -447,148 +614,98 @@
   }
 }
 
-@media (max-width: 760px) {
-  .hero-grid {
-    background-size: 58px 58px;
-  }
-
-  .hero-copy {
-    top: 22%;
-    left: 6%;
-    width: 63%;
-  }
-
-  .hero-copy h1 {
-    margin-top: 9px;
-    font-size: clamp(1.25rem, 5vw, 2.1rem);
-  }
-
-  .hero-description {
-    max-width: 230px;
-    font-size: 10px;
-  }
-
-  .hero-location {
-    top: 58%;
-    right: 6%;
-    font-size: 10px;
-  }
-
-  .identity-wordmark {
-    top: 68%;
-  }
-
-  .identity-title {
-    font-size: 12.6vw;
-    letter-spacing: -0.095em;
-  }
-
-  .identity-title--full-stack {
-    font-size: 8.3vw;
-  }
-
-  .identity-title--ethical-hacker,
-  .identity-title--cybersecurity {
-    font-size: 8.6vw;
-  }
-
-  .identity-title--ai-engineer {
-    font-size: 10.8vw;
-  }
-
-  .portrait-halo {
-    bottom: 5%;
-    width: 65vw;
+@media (max-width: 1100px) {
+  .portrait-stage {
+    width: min(90vw, 1120px);
+    height: 100svh;
   }
 
   .hero-portrait {
-    width: min(calc(clamp(360px, 61svh, 720px) * 1.65), 1400px);
-  }
-
-  .hero-side-note {
-    right: 4vw;
-    bottom: 26%;
-    font-size: 7px;
-  }
-
-  .hero-scroll-cue {
-    right: 7vw;
-    bottom: 22px;
-    gap: 9px;
-  }
-
-  .hero-scroll-label {
-    font-size: 8px;
-  }
-
-  .hero-neural {
-    width: 150%;
-    max-width: none;
-  }
-
-  .about-intro {
-    padding: 18px 6vw 14px;
-  }
-
-  .about-intro__actions {
-    gap: 8px;
-    margin-top: 14px;
-  }
-
-  .about-intro__actions button {
-    min-height: 34px;
-    padding-inline: 12px;
-    font-size: 9px;
+    transform: scale(1.24);
   }
 }
 
-@media (max-width: 390px) {
-  .identity-title--ethical-hacker,
-  .identity-title--cybersecurity {
-    font-size: 8.1vw;
-  }
-
-  .identity-title--full-stack {
-    font-size: 7.2vw;
-  }
-
-  .hero-description {
-    max-width: 275px;
-  }
-
-  .hero-side-note {
-    display: none;
-  }
-}
-
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   .hero-copy {
-    top: 13%;
+    top: 86px;
+    left: 20px;
+    width: calc(100% - 40px);
+    max-width: 440px;
   }
 
   .hero-location {
+    top: auto;
+    bottom: 28px;
+    right: auto;
+    left: 20px;
+    font-size: 10px;
+  }
+
+  .hero-side-note {
     display: none;
   }
 }
 
-@media (max-height: 600px) {
-  .hero-copy {
-    top: 22%;
+@media (max-width: 640px) {
+  .identity-hero {
+    min-height: 580px;
   }
 
   .hero-copy h1 {
-    margin-top: 8px;
-    margin-bottom: 5px;
-    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-size: clamp(1.65rem, 7.2vw, 2.4rem);
   }
 
   .hero-description {
-    font-size: 11px;
-    line-height: 1.65;
+    max-width: 310px;
+    font-size: 12px;
+  }
+
+  .portrait-stage {
+    width: 120vw;
+    height: 88svh;
+    bottom: 0;
+  }
+
+  .hero-portrait {
+    transform: scale(1.65);
   }
 
   .identity-wordmark {
-    top: 66%;
+    bottom: 58px;
+  }
+
+  .identity-title {
+    font-size: 12.8vw;
+  }
+
+  .identity-title--full-stack {
+    font-size: 7.4vw;
+  }
+
+  .identity-title--ethical-hacker {
+    font-size: 9.2vw;
+  }
+
+  .identity-title--pen-tester {
+    font-size: 7.8vw;
+  }
+
+  .identity-title--cybersecurity {
+    font-size: 6.1vw;
+  }
+
+  .identity-title--ai-engineer {
+    font-size: 10.6vw;
+  }
+
+  .hero-scroll-cue {
+    right: 20px;
+    bottom: 28px;
+    gap: 8px;
+  }
+
+  .hero-scroll-label {
+    display: none;
   }
 }
 
@@ -596,6 +713,7 @@
   .hero-atmosphere,
   .hero-scanline,
   .hero-neural,
+  .hero-particle,
   .about-intro__actions button {
     animation: none;
     transition: none;
