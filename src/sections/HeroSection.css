@@ -818,6 +818,16 @@
 
   .identity-title {
     font-size: 13.4vw;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: translateY(10px);
+    transition: opacity 240ms ease, transform 240ms ease, visibility 240ms ease;
+  }
+
+  .identity-title[data-active='true'] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0);
   }
 
   .identity-title--cyber-specialist {

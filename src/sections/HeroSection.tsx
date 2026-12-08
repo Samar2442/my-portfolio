@@ -50,15 +50,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
   useEffect(() => {
     const card = pinRef.current;
     const section = sectionRef.current;
-    if (!card || !section || reducedMotion) return;
+    if (!card || !section) return;
 
-    const context = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    // Laptop / Desktop (>= 641px): preserve exact character-by-character GSAP ScrollTrigger timeline
+    mm.add('(min-width: 641px)', () => {
+      if (reducedMotion) return;
+
       const titles = Array.from(section.querySelectorAll<HTMLElement>('.identity-title'));
       const characters = titles.map((title) =>
         Array.from(title.querySelectorAll<HTMLElement>('.identity-character'))
       );
 
-      // Independent scroll-driven timeline for the 6 taglines only
       gsap.set(titles, { autoAlpha: 0 });
       gsap.set(titles[0], { autoAlpha: 1 });
       gsap.set(characters.flat(), { yPercent: 0, autoAlpha: 1 });
@@ -141,9 +145,34 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
       }
 
       timeline.to({}, { duration: 0.6 });
-    }, card);
+    });
 
-    return () => context.revert();
+    // Mobile (<= 640px): reliable pin + stage index updates driven by CSS data-active (zero overlap)
+    mm.add('(max-width: 640px)', () => {
+      const trigger = ScrollTrigger.create({
+        trigger: card,
+        start: 'top top',
+        end: () => `+=${window.innerHeight * 3.5}`,
+        pin: card,
+        scrub: 0.4,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          const stage = Math.min(
+            IDENTITIES.length - 1,
+            Math.round(self.progress * (IDENTITIES.length - 1))
+          );
+          if (activeStageRef.current !== stage) {
+            activeStageRef.current = stage;
+            setActiveStage(stage);
+          }
+        },
+      });
+
+      return () => trigger.kill();
+    });
+
+    return () => mm.revert();
   }, [reducedMotion]);
 
   const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
