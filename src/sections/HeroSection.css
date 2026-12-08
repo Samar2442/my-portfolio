@@ -1,0 +1,603 @@
+.landing-card {
+  overflow: hidden;
+}
+
+.identity-hero {
+  --pointer-x: 50%;
+  --pointer-y: 45%;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: 100%;
+  height: clamp(360px, 61svh, 720px);
+  overflow: hidden;
+  place-items: center;
+  background: #030407;
+  color: #f5f7ff;
+  border-radius: 0;
+}
+
+.hero-atmosphere,
+.hero-grid,
+.hero-pointer-light,
+.hero-scanline,
+.hero-neural {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-atmosphere {
+  z-index: -3;
+  background:
+    radial-gradient(ellipse at 52% -5%, rgba(212, 255, 36, 0.52), transparent 30%),
+    radial-gradient(ellipse at 50% 82%, rgba(21, 88, 201, 0.28), transparent 44%),
+    radial-gradient(ellipse at 50% 10%, rgba(21, 88, 201, 0.12), transparent 56%);
+  transition: background 900ms ease;
+}
+
+.identity-hero[data-stage='1'] .hero-atmosphere {
+  background:
+    radial-gradient(ellipse at 50% 68%, rgba(21, 88, 201, 0.38), transparent 36%),
+    radial-gradient(ellipse at 73% 80%, rgba(21, 88, 201, 0.15), transparent 36%),
+    radial-gradient(ellipse at 50% -18%, rgba(21, 88, 201, 0.13), transparent 46%);
+}
+
+.identity-hero[data-stage='2'] .hero-atmosphere,
+.identity-hero[data-stage='4'] .hero-atmosphere {
+  background:
+    radial-gradient(ellipse at 50% 68%, rgba(212, 255, 36, 0.13), transparent 34%),
+    radial-gradient(ellipse at 50% 98%, rgba(21, 88, 201, 0.18), transparent 42%),
+    radial-gradient(ellipse at 50% -18%, rgba(21, 88, 201, 0.13), transparent 46%);
+}
+
+.identity-hero[data-stage='3'] .hero-atmosphere {
+  background:
+    radial-gradient(ellipse at 50% 68%, rgba(21, 88, 201, 0.37), transparent 35%),
+    radial-gradient(ellipse at 50% 98%, rgba(21, 88, 201, 0.23), transparent 42%),
+    radial-gradient(ellipse at 50% -18%, rgba(21, 88, 201, 0.13), transparent 46%);
+}
+
+.hero-grid {
+  z-index: -2;
+  inset: 9% 0 0;
+  opacity: 0.16;
+  background-image:
+    linear-gradient(rgba(245, 247, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 247, 255, 0.1) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 76%, transparent);
+}
+
+.hero-pointer-light {
+  z-index: -1;
+  opacity: 0.42;
+  background: radial-gradient(
+    420px circle at var(--pointer-x) var(--pointer-y),
+    rgba(21, 88, 201, 0.15),
+    transparent 70%
+  );
+  transition: opacity 450ms ease;
+}
+
+.hero-scanline {
+  z-index: 1;
+  inset: auto 0 33%;
+  height: 1px;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(212, 255, 36, 0.42), transparent);
+  box-shadow: 0 0 24px rgba(212, 255, 36, 0.2);
+  transition: opacity 500ms ease;
+}
+
+.identity-hero[data-stage='2'] .hero-scanline {
+  opacity: 0.85;
+  animation: scanline-drift 4.5s ease-in-out infinite alternate;
+}
+
+.hero-neural {
+  z-index: -1;
+  width: min(100%, 1200px);
+  height: auto;
+  margin: auto;
+  opacity: 0;
+  overflow: visible;
+  stroke: rgba(21, 88, 201, 0.52);
+  stroke-width: 1;
+  transition: opacity 700ms ease;
+}
+
+.hero-neural circle {
+  fill: #d4ff24;
+  stroke: none;
+  filter: drop-shadow(0 0 7px rgba(212, 255, 36, 0.6));
+}
+
+.identity-hero[data-stage='4'] .hero-neural {
+  opacity: 0.52;
+}
+
+.hero-copy {
+  position: absolute;
+  z-index: 5;
+  top: 24%;
+  left: 6.3%;
+  width: min(48%, 580px);
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: #f5f7ff;
+  font-family: var(--font-mono);
+  font-size: clamp(12px, 1.2vw, 15px);
+  letter-spacing: 0.01em;
+  line-height: 1.6;
+}
+
+.hero-wave {
+  display: inline-block;
+  margin-inline: 1px;
+  font-family: var(--font-sans);
+}
+
+.hero-copy h1 {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 15px 0 9px;
+  color: #f5f7ff;
+  font-family: var(--font-sans);
+  font-size: clamp(1.4rem, 3.8vw, 3.4rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.17;
+  text-shadow: 0 2px 20px rgba(3, 4, 7, 0.62);
+}
+
+.hero-description {
+  max-width: 430px;
+  margin: 0;
+  color: rgba(245, 247, 255, 0.72);
+  font-size: clamp(11px, 1.05vw, 14px);
+  line-height: 1.65;
+}
+
+.hero-location {
+  position: absolute;
+  z-index: 5;
+  top: 52%;
+  right: 16%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: #f5f7ff;
+  font-size: 12px;
+}
+
+.hero-location span {
+  width: 19px;
+  height: 1px;
+  background: #f5f7ff;
+}
+
+.identity-wordmark {
+  position: absolute;
+  z-index: 6;
+  top: 68%;
+  left: 0;
+  display: grid;
+  width: 100%;
+  transform: translateY(-50%);
+  place-items: center;
+}
+
+.identity-title {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  min-height: 1em;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  overflow: visible;
+  color: #f5f7ff;
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 12.5vw, 11rem);
+  font-weight: 700;
+  letter-spacing: -0.09em;
+  line-height: 0.9;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.identity-title--developer {
+  color: #f5f7ff;
+}
+
+.identity-title--developer .identity-character {
+  background-image: linear-gradient(180deg, #f5f7ff 18%, #d4ff24 100%);
+}
+
+.identity-title--full-stack {
+  font-size: clamp(2rem, 7.3vw, 8rem);
+}
+
+.identity-title--full-stack .identity-character {
+  background-image: linear-gradient(180deg, #f5f7ff 12%, #d6e5ff 72%, #1558c9 100%);
+}
+
+.identity-title--ethical-hacker,
+.identity-title--cybersecurity {
+  font-size: clamp(2.2rem, 9.2vw, 9rem);
+  letter-spacing: -0.085em;
+}
+
+.identity-title--ethical-hacker {
+  color: #f5f7ff;
+}
+
+.identity-title--ethical-hacker .identity-character {
+  background-image: linear-gradient(180deg, #f5f7ff 12%, #d4ff24 100%);
+}
+
+.identity-title--cybersecurity {
+  font-weight: 600;
+  letter-spacing: -0.09em;
+}
+
+.identity-title--cybersecurity .identity-character {
+  background-image: linear-gradient(180deg, #f5f7ff 12%, #8bb5ff 56%, #1558c9 100%);
+}
+
+.identity-title--ai-engineer {
+  font-size: clamp(3rem, 10.7vw, 9.8rem);
+}
+
+.identity-title--ai-engineer .identity-character {
+  background-image: linear-gradient(180deg, #f5f7ff 10%, #d4ff24 55%, #8bb5ff 100%);
+}
+
+.identity-character {
+  display: inline-block;
+  background-clip: text;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  will-change: transform, opacity;
+}
+
+.identity-character.is-space {
+  width: 0.28em;
+}
+
+.portrait-halo {
+  position: absolute;
+  z-index: 1;
+  bottom: 7%;
+  left: 50%;
+  width: min(38vw, 500px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(21, 88, 201, 0.3), transparent 68%);
+  filter: blur(26px);
+  pointer-events: none;
+}
+
+.hero-portrait {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: 50%;
+  width: min(calc(clamp(360px, 61svh, 720px) * 1.9), 1500px);
+  height: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: translateX(-50%);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.portrait-type-shade {
+  position: absolute;
+  z-index: 3;
+  inset: 44% 0 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 48% 72% at 50% 42%,
+    rgba(3, 4, 7, 0.4) 0%,
+    rgba(3, 4, 7, 0.2) 52%,
+    transparent 100%
+  );
+}
+
+.hero-side-note {
+  position: absolute;
+  z-index: 5;
+  right: 4%;
+  bottom: 28%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: rgba(146, 153, 170, 0.58);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  text-align: right;
+  writing-mode: vertical-rl;
+}
+
+.hero-scroll-cue {
+  position: absolute;
+  z-index: 7;
+  right: 5%;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #f5f7ff;
+  font-family: var(--font-mono);
+}
+
+.hero-scroll-count {
+  color: #d4ff24;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.hero-scroll-count span {
+  color: #9299aa;
+}
+
+.hero-scroll-label {
+  color: #9299aa;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+}
+
+.about-intro {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  padding: clamp(18px, 3vw, 24px) 7vw clamp(14px, 2vw, 18px);
+  background: #f5f7ff;
+  color: #030407;
+  border-radius: 0;
+}
+
+.about-intro__inner {
+  width: min(100%, 1320px);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-intro__copy {
+  margin: 0;
+  color: #282d38;
+  font-size: clamp(12px, 1.2vw, 15px);
+  line-height: 1.55;
+  text-decoration-color: rgba(40, 45, 56, 0.55);
+  text-underline-offset: 3px;
+}
+
+.about-intro__copy span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.about-intro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.about-intro__actions button {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px solid rgba(3, 4, 7, 0.15);
+  border-radius: 999px;
+  background: transparent;
+  color: #030407;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.035em;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.about-intro__actions button:first-child {
+  border-color: #d4ff24;
+  background: #d4ff24;
+  color: #030407;
+}
+
+.about-intro__actions button:first-child:hover {
+  border-color: #d4ff24;
+  background: #d4ff24;
+  box-shadow: 0 8px 26px rgba(212, 255, 36, 0.25);
+}
+
+.about-intro__actions button:not(:first-child):hover {
+  border-color: #1558c9;
+  color: #1558c9;
+  box-shadow: 0 6px 20px rgba(21, 88, 201, 0.1);
+}
+
+@keyframes scanline-drift {
+  from {
+    transform: translateY(-60px);
+  }
+  to {
+    transform: translateY(60px);
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-grid {
+    background-size: 58px 58px;
+  }
+
+  .hero-copy {
+    top: 22%;
+    left: 6%;
+    width: 63%;
+  }
+
+  .hero-copy h1 {
+    margin-top: 9px;
+    font-size: clamp(1.25rem, 5vw, 2.1rem);
+  }
+
+  .hero-description {
+    max-width: 230px;
+    font-size: 10px;
+  }
+
+  .hero-location {
+    top: 58%;
+    right: 6%;
+    font-size: 10px;
+  }
+
+  .identity-wordmark {
+    top: 68%;
+  }
+
+  .identity-title {
+    font-size: 12.6vw;
+    letter-spacing: -0.095em;
+  }
+
+  .identity-title--full-stack {
+    font-size: 8.3vw;
+  }
+
+  .identity-title--ethical-hacker,
+  .identity-title--cybersecurity {
+    font-size: 8.6vw;
+  }
+
+  .identity-title--ai-engineer {
+    font-size: 10.8vw;
+  }
+
+  .portrait-halo {
+    bottom: 5%;
+    width: 65vw;
+  }
+
+  .hero-portrait {
+    width: min(calc(clamp(360px, 61svh, 720px) * 1.65), 1400px);
+  }
+
+  .hero-side-note {
+    right: 4vw;
+    bottom: 26%;
+    font-size: 7px;
+  }
+
+  .hero-scroll-cue {
+    right: 7vw;
+    bottom: 22px;
+    gap: 9px;
+  }
+
+  .hero-scroll-label {
+    font-size: 8px;
+  }
+
+  .hero-neural {
+    width: 150%;
+    max-width: none;
+  }
+
+  .about-intro {
+    padding: 18px 6vw 14px;
+  }
+
+  .about-intro__actions {
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .about-intro__actions button {
+    min-height: 34px;
+    padding-inline: 12px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 390px) {
+  .identity-title--ethical-hacker,
+  .identity-title--cybersecurity {
+    font-size: 8.1vw;
+  }
+
+  .identity-title--full-stack {
+    font-size: 7.2vw;
+  }
+
+  .hero-description {
+    max-width: 275px;
+  }
+
+  .hero-side-note {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-copy {
+    top: 13%;
+  }
+
+  .hero-location {
+    display: none;
+  }
+}
+
+@media (max-height: 600px) {
+  .hero-copy {
+    top: 22%;
+  }
+
+  .hero-copy h1 {
+    margin-top: 8px;
+    margin-bottom: 5px;
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+  }
+
+  .hero-description {
+    font-size: 11px;
+    line-height: 1.65;
+  }
+
+  .identity-wordmark {
+    top: 66%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-atmosphere,
+  .hero-scanline,
+  .hero-neural,
+  .about-intro__actions button {
+    animation: none;
+    transition: none;
+  }
+}

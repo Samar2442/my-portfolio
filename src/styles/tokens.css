@@ -1,0 +1,24 @@
+:root {
+  /* Core Palette — Midnight Black + Electric Cobalt Blue + Acid Lime */
+  --background: #030407;
+  --background-secondary: #0B0F18;
+  --background-tertiary: #111827;
+  --primary-blue: #1558C9;
+  --accent-lime: #D4FF24;
+  --text-primary: #F5F7FF;
+  --text-secondary: #9299AA;
+  --border: rgba(255, 255, 255, 0.10);
+
+  /* Extended Surface & Lighting Tokens */
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-blue: rgba(21, 88, 201, 0.45);
+  --border-lime: rgba(212, 255, 36, 0.45);
+  --glow-blue: rgba(21, 88, 201, 0.22);
+  --glow-lime: rgba(212, 255, 36, 0.14);
+
+  /* Typography Families */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif-display: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}

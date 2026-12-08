@@ -1,0 +1,195 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  html {
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  .font-serif-display {
+    font-family: var(--font-serif-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.portfolio-shell {
+  min-height: 100vh;
+  background: #030407;
+}
+
+.portfolio-rest {
+  position: relative;
+  margin-top: 0;
+  overflow: hidden;
+  border-radius: 0;
+  background: #030407;
+}
+
+.portfolio-header {
+  top: clamp(18px, 3vw, 34px);
+  right: 0;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  padding-right: clamp(16px, 4vw, 56px) !important;
+  padding-left: clamp(16px, 4vw, 56px) !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.portfolio-header > div {
+  max-width: none;
+  padding: 0;
+}
+
+.portfolio-header nav {
+  padding: 0;
+  border-color: transparent;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.portfolio-header.is-scrolled {
+  top: 12px;
+  right: auto;
+  left: 50%;
+  width: min(calc(100% - 28px), 960px);
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+  transform: translateX(-50%);
+}
+
+.portfolio-header.is-scrolled nav {
+  padding: 8px 14px;
+  border-color: rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(3, 4, 7, 0.88);
+  box-shadow: 0 14px 45px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(18px);
+}
+
+.portfolio-header .primary-links {
+  display: none;
+}
+
+.portfolio-header .mobile-drawer {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  background: rgba(11, 15, 24, 0.97);
+}
+
+@media (min-width: 700px) {
+  .portfolio-header .primary-links {
+    display: flex;
+    gap: 0;
+  }
+
+  .portfolio-header .primary-links button {
+    padding-right: 7px;
+    padding-left: 7px;
+    font-size: 9px;
+  }
+
+  .portfolio-header .nav-toggle,
+  .portfolio-header .mobile-drawer {
+    display: none;
+  }
+
+  .portfolio-header .group > span:first-child {
+    font-size: 15px;
+  }
+}
+
+/* Subtle architectural grid for selected sections */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Ultra-subtle film grain texture */
+.bg-grain-overlay {
+  background-image: radial-gradient(rgba(245, 247, 255, 0.035) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Midnight Glass Surfaces */
+.glass-panel {
+  background: rgba(11, 15, 24, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+}
+
+.glass-panel-elevated {
+  background: linear-gradient(155deg, rgba(17, 24, 39, 0.78) 0%, rgba(11, 15, 24, 0.88) 100%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--border);
+}
+
+/* Subtle moving cobalt beam */
+@keyframes beamDrift {
+  0%, 100% {
+    transform: translate3d(-4%, -2%, 0) rotate(-14deg);
+    opacity: 0.24;
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) rotate(-10deg);
+    opacity: 0.38;
+  }
+}
+
+.cobalt-beam {
+  animation: beamDrift 16s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #030407;
+}
+::-webkit-scrollbar-thumb {
+  background: #1A2234;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D4FF24;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
