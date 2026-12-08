@@ -11,18 +11,47 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 export const HeroPortrait: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const portraitEntryRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
   const lightSweepRef = useRef<HTMLDivElement>(null);
   const entryBurstRef = useRef<HTMLDivElement>(null);
   const limeSparkRef = useRef<HTMLDivElement>(null);
   const limeRaysRef = useRef<HTMLDivElement>(null);
   const lensFlareRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
-  const [introComplete, setIntroComplete] = useState(reducedMotion);
+  const [imageReady, setImageReady] = useState(false);
+  const [introComplete, setIntroComplete] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    const isMobile = window.matchMedia('(max-width: 640px)').matches;
+    return !isMobile && reducedMotion;
+  });
 
   useEffect(() => {
-    if (reducedMotion || !containerRef.current || !portraitEntryRef.current) {
-      setIntroComplete(true);
+    const img = imgRef.current;
+    if (!img) return;
+    if (img.complete && img.naturalWidth > 0) {
+      const raf = requestAnimationFrame(() => setImageReady(true));
+      return () => cancelAnimationFrame(raf);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const isMobile = window.matchMedia('(max-width: 640px)').matches;
+
+    // Desktop (>= 641px): keep exact existing behavior
+    if (!isMobile && reducedMotion) {
+      const raf = requestAnimationFrame(() => setIntroComplete(true));
+      return () => cancelAnimationFrame(raf);
+    }
+
+    // On mobile, wait until the portrait PNG is loaded so the reveal isn't missed on cellular networks
+    if (isMobile && !imageReady) {
       return;
+    }
+
+    if (!containerRef.current || !portraitEntryRef.current) {
+      const raf = requestAnimationFrame(() => setIntroComplete(true));
+      return () => cancelAnimationFrame(raf);
     }
 
     const ctx = gsap.context(() => {
@@ -34,7 +63,7 @@ export const HeroPortrait: React.FC = () => {
       // PHASE 1 (0.0 - 0.4s): Portrait completely invisible; electric-lime ignition begins
       tl.set(portraitEntryRef.current, {
         autoAlpha: 0,
-        yPercent: 6,
+        yPercent: isMobile ? 8 : 6,
         scale: 0.92,
         clipPath: 'inset(0% 0% 100% 0%)',
         filter: 'blur(10px) brightness(0.85)',
@@ -120,7 +149,7 @@ export const HeroPortrait: React.FC = () => {
     }, containerRef);
 
     return () => ctx.revert();
-  }, [reducedMotion]);
+  }, [reducedMotion, imageReady]);
 
   return (
     <div ref={containerRef} className="portrait-layer-root" aria-hidden="false">
@@ -138,11 +167,13 @@ export const HeroPortrait: React.FC = () => {
           className={`portrait-entry${introComplete ? ' is-settled' : ''}`}
         >
           <img
+            ref={imgRef}
             className="hero-portrait"
             src={portrait}
             alt="Samaresh Debnath"
             fetchPriority="high"
             draggable="false"
+            onLoad={() => setImageReady(true)}
           />
           <div ref={lightSweepRef} aria-hidden="true" className="portrait-light-sweep" />
         </div>
