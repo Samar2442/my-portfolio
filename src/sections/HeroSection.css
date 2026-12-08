@@ -523,6 +523,11 @@
   will-change: transform, opacity;
 }
 
+.identity-title:not(:first-child) {
+  opacity: 0;
+  visibility: hidden;
+}
+
 .identity-title--developer .identity-character,
 .identity-title--ethical-hacker .identity-character,
 .identity-title--ai-engineer .identity-character {
@@ -901,6 +906,11 @@
   .about-intro__actions button {
     animation: none;
     transition: none;
+  }
+
+  .identity-title[data-active='true'] {
+    opacity: 1;
+    visibility: visible;
   }
 
   .portrait-entry {

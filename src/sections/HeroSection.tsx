@@ -10,6 +10,7 @@ import { downloadResumeDocument } from '../utils/resumeDownload';
 import './HeroSection.css';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const IDENTITIES = [
   { id: 'developer', title: 'DEVELOPER' },
@@ -104,6 +105,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
         const nextCharacters = characters[index];
         const transitionStart = index - 1 + 0.52;
 
+        timeline.set(nextTitle, { autoAlpha: 0 }, 0);
         timeline.to(
           previousCharacters,
           {
@@ -190,8 +192,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
           {/* Z-INDEX 2 & 3: Ambient contrast glow & 6 Animated Identity Taglines (BEHIND portrait) */}
           <div aria-hidden="true" className="identity-contrast-backdrop" />
           <div className="identity-wordmark" aria-hidden="true">
-            {IDENTITIES.map(({ id, title }) => (
-              <h2 className={`identity-title identity-title--${id}`} key={id}>
+            {IDENTITIES.map(({ id, title }, stageIndex) => (
+              <h2
+                className={`identity-title identity-title--${id}`}
+                data-active={activeStage === stageIndex}
+                key={id}
+              >
                 {Array.from(title).map((character, index) => (
                   <span
                     className={`identity-character${character === ' ' ? ' is-space' : ''}`}
